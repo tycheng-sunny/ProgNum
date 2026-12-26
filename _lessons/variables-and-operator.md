@@ -450,7 +450,9 @@ Output:
 ```
 
 {: .warning }
-Use `**` for powers, not `^`. In Python, `^` does something different and may give a wrong answer without an error.
+In Python, use `**` for exponentiation (powers), not `^`. The operator `^` performs a different operation and may produce an incorrect result without raising an error. However, writing mathematical expressions in a Markdown cell in Jupyter Notebook uses `^` to denote powers. Be aware of this difference! 
+
+<br>
 
 #### - Order of operations
 
@@ -463,36 +465,34 @@ Python calculates in this order:
 
 Operators in groups 3 and 4 are worked out from left to right.
 
-```python
-print(2 + 3 * 4)
-print((2 + 3) * 4)
-print(12 / 2 * 3)
-print(12 / (2 * 3))
-```
-
-Output:
-
-```text
-14
-20
-18.0
-2.0
-```
-
-{: .tip }
-If you are not sure about the order, add brackets. They also make your code easier to read.
+<br>
 
 {: .question }
-> **Practical: Using operators**
 >
-> 1. Predict the results of `2 * 3 ** 2`, `(2 * 3) ** 2`, `17 // 5` and `17 % 5`. Then check them in your notebook.
-> 2. Use `%` to check whether 2028 divides exactly by 4.
-> 3. An observation lasts 10,000 seconds. Use `//` and `%` to change this into hours, minutes and seconds.
-> 4. What happens if you run `5 / 0`?
+> Before using Jupyter notebook, take a moment to think about the answer yourself. 
 >
+> ```python
+> print(2 + 3 * 4)
+> print((2 + 3) * 4)
+> print(12 / 2 * 3)
+> print(12 / (2 * 3))
+> ```
+> 
 > <details markdown="block">
-> <summary>Show
+> <summary>Show answer</summary>
 
+> Output:
+>
+> ```text
+> 14
+> 20
+> 18.0
+> 2.0
+> ```
+>
+> </details>
+
+<br>
 
 ## 🌱 Expressions and statements
 
