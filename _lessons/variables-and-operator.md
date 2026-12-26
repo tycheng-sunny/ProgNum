@@ -71,33 +71,40 @@ Output:
 
 `stars_observed = stars_observed + 5` would make no sense in maths. In Python, the code runs from top to bottom, one line at a time. The first line sets `stars_observed` to `10`, so the second line can be read as `stars_observed = 10 + 5`. Python works out the right-hand side first, then stores the result, `15`, as the new value of `stars_observed`.
 
+{: .question }
+> **Practical: Follow the chain**
+>
+> Work out the final values of `a`, `b` and `c` without running the code.
+>
+> ```python
+> a = 2
+> b = a
+> a = a + 3
+> c = a + b
+> b = c - 1
+> a = b
+> c += a
+>
+> print(a, b, c)
+> ```
+>
+> <details markdown="block">
+> <summary>Show answer</summary>
+>
+> | Line | `a` | `b` | `c` |
+> |:--|:--|:--|:--|
+> | `a = 2` | **2** | | |
+> | `b = a` | 2 | **2** | |
+> | `a = a + 3` | **5** | 2 | |
+> | `c = a + b` | 5 | 2 | **7** |
+> | `b = c - 1` | 5 | **6** | 7 |
+> | `a = b` | **6** | 6 | 7 |
+> | `c += a` | 6 | 6 | **13** |
+>
+> It prints `6 6 13`.
+>
+> </details>
 
-<br>
-
-### ☀️ Other variables do not update by themselves
-
-Follow this program one line at a time. The table shows what Python remembers after each line.
-
-```python
-distance_ly = 8.6
-distance_pc = distance_ly / 3.26
-distance_ly = 25
-print(round(distance_pc, 2))
-```
-
-| After this line | `distance_ly` | `distance_pc` |
-|:--|:--|:--|
-| `distance_ly = 8.6` | 8.6 | does not exist yet |
-| `distance_pc = distance_ly / 3.26` | 8.6 | 2.638... |
-| `distance_ly = 25` | **25** | 2.638... (not changed) |
-
-Output:
-
-```text
-2.64
-```
-
-To update `distance_pc`, you would need to run the calculation again.
 
 ## 🔧 Common errors
 
