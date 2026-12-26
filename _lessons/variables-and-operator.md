@@ -21,7 +21,6 @@ description: Create variables, choose good names and understand basic data types
 <br>
 **Variables** are named entities in a program that store values. In Python, a variable is a name that refers to a value. 
 
-<br>
 
 ### ☀️ Naming variables
 
@@ -341,6 +340,7 @@ True
 <br>
 
 ## Python Operators
+<br>
 Python provides several types of operators that allow you to perform calculations, compare values, and manipulate data. Operators are fundamental to writing Python expressions and building programs.
 
 In this tutorial, we will explore the main categories of Python operators, including:
