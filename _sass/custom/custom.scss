@@ -55,6 +55,10 @@ summary {
   text-transform: none;
 }
 
+.main-content .question > p:first-child {
+  margin-top: 0;
+}
+
 // Size of ### headings
 .main-content h3 {
   font-size: 1.3rem !important;
