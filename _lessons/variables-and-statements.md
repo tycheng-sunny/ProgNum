@@ -18,7 +18,7 @@ description: Create variables, choose good names and understand basic data types
 ---
 
 ## Python variables
-
+<br>
 **Variables** are named entities in a program that store values. In Python, a variable is a name that refers to a value. 
 
 ### ✏️ Naming variables
