@@ -75,9 +75,11 @@ A variable can hold text, a number, a true/false value and more. Each kind of va
 > ```python
 > planets = 8
 > magnitude = -1.46
+> z = 2 + 3j
 >
 > print(type(planets))
 > print(type(magnitude))
+> print(type(z))
 > print(type("8"))
 > ```
 >
@@ -86,6 +88,7 @@ A variable can hold text, a number, a true/false value and more. Each kind of va
 > ```text
 > <class 'int'>
 > <class 'float'>
+> <class 'complex'>
 > <class 'str'>
 > ```
 >
