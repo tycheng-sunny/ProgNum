@@ -104,23 +104,193 @@ A variable can hold text, a number, a true/false value and more. Each kind of va
 > You can convert between types with `int()`, `float()` and `str()`. Give it a try!
 
 
+<br> 
 
+#### Integer (`int`)
 
-
+An **integer** is a whole number. It can be positive, negative or zero. Use integers for things you count, such as planets or observations.
 
 ```python
-print(8 + 8)
-print("8" + "8")
-print(int("8") + 8)
+planets = 8
+temperature = -270
+population = 1_000_000
+
+print(planets, temperature, population)
+print(type(planets))
 ```
 
 Output:
 
 ```text
-16
-88
-16
+8 -270 1000000
+<class 'int'>
 ```
+
+You can use underscores to make large numbers easier to read, but don't use commas.
+
+{: .warning }
+`int()` does not round to the nearest whole number. It removes the decimal part, so `int(4.9)` gives `4`. Use `round()` to round a number.
+
+<br> 
+
+#### Float (`float`)
+
+A **float** is a number with a decimal point. Use floats for things you measure, such as distances, masses and magnitudes.
+
+```python
+magnitude = -1.46
+distance_km = 1.496e8
+
+print(magnitude)
+print(distance_km)
+print(6 / 2)
+```
+
+Output:
+
+```text
+-1.46
+149600000.0
+3.0
+```
+
+- `1.496e8` is **scientific notation** and means 1.496 × 10⁸. It is useful for the very large and very small numbers in astronomy.
+- Dividing with `/` always gives a float, even when the answer is a whole number.
+
+{: .note }
+Computers store most decimal numbers as very close approximations. This is why `0.1 + 0.2` gives `0.30000000000000004`. It is not a mistake in your code. Use `round()` to display a tidier result.
+
+<br> 
+
+#### Complex (`complex`)
+
+A **complex number** has a real part and an imaginary part. Python uses `j` for the imaginary unit, where maths usually uses `i`.
+
+```python
+z = 2 + 3j
+
+print(z.real)
+print(z.imag)
+print(abs(3 + 4j))
+```
+
+Output:
+
+```text
+2.0
+3.0
+5.0
+```
+
+For a complex number, `abs()` gives its size (modulus). You won't need complex numbers often in this course, but they are used in areas such as radio astronomy and signal processing.
+
+<br> 
+
+#### String (`str`)
+
+A **string** is text. Put it inside single or double quotes. Both work, but use the same kind at the start and end.
+
+```python
+star = "Sirius"
+constellation = 'Canis Major'
+
+print(star + " is in " + constellation)
+print(len(star))
+print(star.upper())
+```
+
+Output:
+
+```text
+Sirius is in Canis Major
+6
+SIRIUS
+```
+
+- `+` joins strings together.
+- `len()` counts the characters, including spaces.
+- `.upper()` gives a copy in capital letters.
+
+To put variables inside text, use an **f-string**. Write `f` before the quotes and put the variable names in curly brackets:
+
+```python
+magnitude = -1.46
+print(f"{star} has a magnitude of {magnitude}")
+```
+
+Output:
+
+```text
+Sirius has a magnitude of -1.46
+```
+
+{: .warning }
+You cannot use `+` to join a string and a number: `"Magnitude: " + 4.5` gives a `TypeError`. Use an f-string, or convert the number first with `str(4.5)`.
+
+<br> 
+
+#### Boolean (`bool`)
+
+A **Boolean** has only two possible values: `True` or `False`. Comparisons give you a Boolean:
+
+```python
+magnitude = 4.5
+is_visible = magnitude < 6
+
+print(is_visible)
+print(type(is_visible))
+```
+
+Output:
+
+```text
+True
+<class 'bool'>
+```
+
+You can combine Booleans with `and`, `or` and `not`:
+
+```python
+is_night = True
+is_cloudy = False
+
+print(is_night and is_cloudy)    # True only if both are True
+print(is_night or is_cloudy)     # True if at least one is True
+print(not is_cloudy)             # the opposite
+```
+
+Output:
+
+```text
+False
+True
+True
+```
+
+{: .warning }
+Write `True` and `False` with a capital letter and no quotes. `true` gives a `NameError`, and `"True"` is a string.
+
+{: .question }
+> Read the code before running it. What type is each result? Use `type()` to check your answers.
+>
+> ```python
+> a = 10
+> b = 2.5
+> c = "10"
+>
+> print(a * b)
+> print(c + "5")
+> print(a > b)
+> ```
+>
+> <details markdown="block">
+> <summary>Show answer</summary>
+>
+> - `a * b` is `25.0`, a `float`
+> - `c + "5"` is `105`, a `str`, because `+` joins the two strings
+> - `a > b` is `True`, a `bool`
+>
+> </details>
 
 
 ### Using variables in calculations
