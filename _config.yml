@@ -50,6 +50,9 @@ callouts:
   warning:
     title: Watch out
     color: red
+  question:
+    title: Practicals
+    color: yellow
 
 collections:
   lessons:

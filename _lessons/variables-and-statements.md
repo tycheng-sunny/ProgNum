@@ -53,8 +53,9 @@ A variable can hold text, a number, a true/false value and more. Each kind of va
 
 | Data type | Name in Python | What it stores | Example |
 |:--|:--|:--|:--|
-| Integer | `int` | Whole numbers | `planets = 8` |
+| Integer | `int` | Integer numbers | `planets = 8` |
 | Float | `float` | Decimal numbers | `magnitude = -1.46` |
+| Complex | `complex` | Numbers with a real and an imaginary part | `z = 2 + 3j` |
 | String | `str` | Text, in quotes | `star = "Sirius"` |
 | Boolean | `bool` | `True` or `False` | `is_visible = True` |
 | List | `list` | Several values in order, which you can change | `magnitudes = [-1.46, 0.03, 0.76]` |
@@ -65,28 +66,39 @@ A variable can hold text, a number, a true/false value and more. Each kind of va
 {: .note }
 Focus on the first four for now. We will use the others later in the course.
 
----
 
-Use `type()` to check:
+{: .question }
+> **Practical: Check the data types of variables**
+>
+> In a new cell in your Jupyter notebook, create a few variables. Then use `type()` to check their data types.
+>
+> For example:
+>
+> ```python
+> planets = 8
+> magnitude = -1.46
+>
+> print(type(planets))
+> print(type(magnitude))
+> print(type("8"))
+> ```
+>
+> Output:
+>
+> ```text
+> <class 'int'>
+> <class 'float'>
+> <class 'str'>
+> ```
+>
+> Note that putting quotes around a value makes it a string (`str`). So `8` is a number, but `"8"` is text.
+>
+> You can convert between types with `int()`, `float()` and `str()`. Give it a try!
 
-```python
-planets = 8
-magnitude = -1.46
 
-print(type(planets))
-print(type(magnitude))
-print(type("8"))
-```
 
-Output:
 
-```text
-<class 'int'>
-<class 'float'>
-<class 'str'>
-```
 
-The quotes matter: `8` is a number, but `"8"` is text. You can convert between types with `int()`, `float()` and `str()`.
 
 ```python
 print(8 + 8)
