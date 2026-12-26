@@ -158,6 +158,8 @@ A variable can hold text, a number, a true/false value and more. Each kind of va
 >
 > Note that putting quotes around a value makes it a string (`str`). So `8` is a number, but `"8"` is text.
 > You can convert between types with `int()`, `float()` and `str()`. Give it a try!
+>
+> </details>
 
 
 <br> 
@@ -212,7 +214,6 @@ Output:
 {: .note }
 > - `1.496e8` is **scientific notation** and means $1.496 \times 10^8$. It is useful for the very large and very small numbers in astronomy.
 > - Dividing with `/` always gives a float, even when the answer is a whole number. For example, `6 / 2` gives `3.0`.
-> - To get an integer in division, use `//`. This operator drops the decimal part, not round to the nearest whole number. For example, `7 // 2` gives `3`, even though `7 / 2` is `3.5`.
 > - Computers store most decimal numbers as very close approximations. This is why `0.1 + 0.2` gives `0.30000000000000004`. It is not a mistake in your code. Use `round()` to display a tidier result.
 
 <br> 
@@ -339,21 +340,156 @@ True
 
 <br>
 
-### ☀️ Using variables in calculations
+## Python Operators
+Python provides several types of operators that allow you to perform calculations, compare values, and manipulate data. Operators are fundamental to writing Python expressions and building programs.
 
-Once a variable exists, you can use its name in place of the value:
+In this tutorial, we will explore the main categories of Python operators, including:
+
+- **Arithmetic operators:** perform calculations, such as addition, subtraction, multiplication, division and powers.
+- **Assignment operators:** assign values to variables and update their values.
+- **Comparison operators:** compare two values and return a Boolean result (`True` or `False`).
+- **Logical operators:** combine or reverse conditions using `and`, `or` and `not`.
+- **Membership operators:** check whether a value is inside a string, or other collection, using `in` and `not in`.
+- **Identity operators:** check whether two variables refer to the same object, using `is` and `is not`.
+
+### 🌱 Arithmetic operators
+
+Arithmetic operators do calculations with numbers. In the following examples on the table, we use `x = 7` and `y = 2`:
+
+| Operator | Name | What it does | Example | Result |
+|:--|:--|:--|:--|:--|
+| `+` | Addition | Adds two values | `x + y` | `9` |
+| `-` | Subtraction | Subtracts the right value from the left | `x - y` | `5` |
+| `*` | Multiplication | Multiplies two values | `x * y` | `14` |
+| `/` | Division | Divides; always gives a float | `x / y` | `3.5` |
+| `//` | Floor division | Divides, then rounds down | `x // y` | `3` |
+| `%` | Modulo | Gives the remainder after division | `x % y` | `1` |
+| `**` | Exponent | Raises to a power | `x ** y` | `49` |
+
+<br>
+
+#### - Floor division: `//`
+
+Floor division always rounds **down**. The result is an integer if both numbers are integers, and a float if either one is a float.
 
 ```python
-distance_pc = distance_ly / 3.26
-print(star, "is", round(distance_pc, 2), "parsecs away")
+print(9 // 2)
+print(9.0 // 2)
+print(-11 // 3)
 ```
 
 Output:
 
 ```text
-Sirius is 2.64 parsecs away
+4
+4.0
+-4
 ```
 
+<br>
+
+#### - Modulo: `%`
+
+The modulo operator gives the **remainder**. It has nothing to do with percentages. If the remainder is `0`, it means that the number is divided exactly by the divider. This is very useful operator in building algorithm. 
+
+```python
+print(10 % 5)    # divides exactly
+print(10 % 3)    # remainder of 1
+print(17 % 2)    # an odd number gives 1
+```
+
+Output:
+
+```text
+0
+1
+1
+```
+
+<br>
+
+{: .question }
+>```python
+>total_minutes = 500
+>hours = total_minutes // 60
+>minutes = total_minutes % 60
+>
+>print(hours, "hours and", minutes, "minutes")
+>```
+>
+> <details markdown="block">
+> <summary>Show answer</summary>
+>
+>Output:
+>
+>```text
+>8 hours and 20 minutes
+>```
+>
+>
+> </details>
+
+<br>
+
+#### - Powers: `**`
+
+```python
+print(3 ** 2)      # 3 squared
+print(9 ** 0.5)    # square root of 9
+print(10 ** -2)    # 10 to the power of -2
+```
+
+Output:
+
+```text
+9
+3.0
+0.01
+```
+
+{: .warning }
+Use `**` for powers, not `^`. In Python, `^` does something different and may give a wrong answer without an error.
+
+#### - Order of operations
+
+Python calculates in this order:
+
+1. Brackets `( )`
+2. Powers `**`
+3. Multiplication and division `*`, `/`, `//`, `%`
+4. Addition and subtraction `+`, `-`
+
+Operators in groups 3 and 4 are worked out from left to right.
+
+```python
+print(2 + 3 * 4)
+print((2 + 3) * 4)
+print(12 / 2 * 3)
+print(12 / (2 * 3))
+```
+
+Output:
+
+```text
+14
+20
+18.0
+2.0
+```
+
+{: .tip }
+If you are not sure about the order, add brackets. They also make your code easier to read.
+
+{: .question }
+> **Practical: Using operators**
+>
+> 1. Predict the results of `2 * 3 ** 2`, `(2 * 3) ** 2`, `17 // 5` and `17 % 5`. Then check them in your notebook.
+> 2. Use `%` to check whether 2028 divides exactly by 4.
+> 3. An observation lasts 10,000 seconds. Use `//` and `%` to change this into hours, minutes and seconds.
+> 4. What happens if you run `5 / 0`?
+>
+> <details markdown="block">
+> <summary>Show
 
 
 ## 🌱 Expressions and statements
