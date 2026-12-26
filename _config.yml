@@ -52,7 +52,7 @@ callouts:
     color: red
   question:
     title: 🔧 Try it yourself!
-    color: blue
+    color: yellow
 
 collections:
   lessons:

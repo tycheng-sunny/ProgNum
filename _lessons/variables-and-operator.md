@@ -23,7 +23,7 @@ description: Create variables, choose good names and understand basic data types
 
 <br>
 
-### ✏️ Naming variables
+### ☀️ Naming variables
 
 When choosing a variable name, it is good practice to use a name that describes the value it represents, or a symbol that corresponds to a physical quantity in a mathematical or scientific formula. The choice is yours, but Python has a few naming rules that you must follow: 
 
@@ -40,7 +40,7 @@ For scientific calculations, it is also common to use single-letter variable nam
 
 <br>
 
-### ✏️ Assign values to variables
+### ☀️ Assign values to variables
 
 A value is assigned to a variable using the equals sign (`=`), known as the **assignment operator**. In Python, `=` does not mean "is equal to" as it does in maths.  It means "work out the expression/values on the right-hand side, then give it the name on the left".  
 
@@ -53,7 +53,7 @@ unvierse_age = 1.38e10
 
 <br>
 
-### ✏️ Update a variable
+### ☀️ Update a variable
 
 In Python, to change the value a variable represents is easy -- simply assigning a new value to the same name to replace the old value. 
 
@@ -69,9 +69,12 @@ Output:
 15
 ```
 
-`stars_observed = stars_observed + 5` would make no sense in maths. In Python, the right-hand side is worked out first using the old value, and the result becomes the new value.
+`stars_observed = stars_observed + 5` would make no sense in maths. In Python, the code runs from top to bottom, one line at a time. The first line sets `stars_observed` to `10`, so the second line can be read as `stars_observed = 10 + 5`. Python works out the right-hand side first, then stores the result, `15`, as the new value of `stars_observed`.
 
-### Other variables do not update by themselves
+
+<br>
+
+### ☀️ Other variables do not update by themselves
 
 Follow this program one line at a time. The table shows what Python remembers after each line.
 
@@ -110,7 +113,7 @@ Everyone gets errors. Read the last line of the message first, as it usually tel
 
 <br>
 
-### ✏️ Variables data type
+### ☀️ Variables data type
 
 A variable can hold text, a number, a true/false value and more. Each kind of value has its own **data type**, and Python works out the type automatically when you create the variable. The most common types are listed below, but Python also allows users to create their own.
 
@@ -352,7 +355,7 @@ Write `True` and `False` with a capital letter and no quotes. `true` gives a `Na
 
 ---
 
-### ✏️ Using variables in calculations
+### ☀️ Using variables in calculations
 
 Once a variable exists, you can use its name in place of the value:
 
