@@ -74,7 +74,16 @@ summary {
 
 // Warning box
 .main-content .warning {
+  background-color: #fff5f5;
   border: 2px solid #911d1d;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+}
+
+// Note box
+.main-content .note {
+  background-color: #f4e8f6;
+  border: 2px solid #9c26c3;
   border-radius: 8px;
   padding: 1rem 1.25rem;
 }

@@ -210,10 +210,10 @@ Output:
 ```
 
 {: .note }
-- `1.496e8` is **scientific notation** and means $1.496 \times 10^8$. It is useful for the very large and very small numbers in astronomy.
-- Dividing with `/` always gives a float, even when the answer is a whole number. For example, `6 / 2` gives `3.0`.
-- To get an integer in division, use `//`. This operator drops the decimal part, not round to the nearest whole number. For example, `7 // 2` gives `3`, even though `7 / 2` is `3.5`.
-- Computers store most decimal numbers as very close approximations. This is why `0.1 + 0.2` gives `0.30000000000000004`. It is not a mistake in your code. Use `round()` to display a tidier result.
+> - `1.496e8` is **scientific notation** and means $1.496 \times 10^8$. It is useful for the very large and very small numbers in astronomy.
+> - Dividing with `/` always gives a float, even when the answer is a whole number. For example, `6 / 2` gives `3.0`.
+> - To get an integer in division, use `//`. This operator drops the decimal part, not round to the nearest whole number. For example, `7 // 2` gives `3`, even though `7 / 2` is `3.5`.
+> - Computers store most decimal numbers as very close approximations. This is why `0.1 + 0.2` gives `0.30000000000000004`. It is not a mistake in your code. Use `round()` to display a tidier result.
 
 <br> 
 
@@ -309,7 +309,7 @@ True
 ```
 
 {: .warning }
-- Write `True` and `False` with a capital letter and no quotes. `true` gives a `NameError`, and `"True"` is a string.
+> - Write `True` and `False` with a capital letter and no quotes. `true` gives a `NameError`, and `"True"` is a string.
 
 
 {: .question }
