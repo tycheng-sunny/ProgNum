@@ -74,7 +74,7 @@ Output:
 <br>
 
 {: .question }
-> **Practical: Follow the chain**
+> **Practice: Follow the chain**
 >
 > Work out the final values of `a`, `b` and `c` without running the code.
 >
@@ -128,7 +128,7 @@ A variable can hold text, a number, a true/false value and more. Each kind of va
 
 {: .question }
 >
-> **Practical: Check the data types of variables**
+> **Practice: Check the data types of variables**
 >
 > In a new cell in your Jupyter notebook, create a few variables. Then use `type()` to check their data types.
 >
@@ -162,9 +162,9 @@ A variable can hold text, a number, a true/false value and more. Each kind of va
 
 <br> 
 
-#### Integer (`int`)
+#### - Integer (`int`)
 
-An **integer** is a whole number. It can be positive, negative or zero. Use integers for things you count, such as planets or observations.
+An **integer** is a whole number. It can be positive, negative or zero. Use integers for things you count, such as planets or observations. 
 
 ```python
 planets = 8
@@ -172,26 +172,25 @@ temperature = -270
 population = 1_000_000
 
 print(planets, temperature, population)
-print(type(planets))
+print(type(planets), type(temperature), type(population))
 ```
 
 Output:
 
 ```text
 8 -270 1000000
-<class 'int'>
+<class 'int'> <class 'int'> <class 'int'>
 ```
 
-You can use underscores to make large numbers easier to read, but don't use commas.
-
 {: .warning }
-`int()` does not round to the nearest whole number. It removes the decimal part, so `int(4.9)` gives `4`. Use `round()` to round a number.
+- In Python, you can use underscores (`_`) to make large numbers easier to read, but don't use commas.
+- `int()` does not round to the nearest whole number. It removes the decimal part, so `int(4.9)` gives `4`. Use `round()` to round a number.
 
 <br> 
 
-#### Float (`float`)
+#### - Float (`float`)
 
-A **float** is a number with a decimal point. Use floats for things you measure, such as distances, masses and magnitudes.
+A **float** (short for *floating-point number*) is a number with a decimal point. Use floats for things you measure, such as distances, masses and magnitudes. In Python, any number written with a decimal point is automatically a float, even if the decimal part is zero. For example, `25` is an integer, but `25.0` is a float.
 
 ```python
 magnitude = -1.46
@@ -210,17 +209,17 @@ Output:
 3.0
 ```
 
-- `1.496e8` is **scientific notation** and means 1.496 × 10⁸. It is useful for the very large and very small numbers in astronomy.
-- Dividing with `/` always gives a float, even when the answer is a whole number.
-
 {: .note }
-Computers store most decimal numbers as very close approximations. This is why `0.1 + 0.2` gives `0.30000000000000004`. It is not a mistake in your code. Use `round()` to display a tidier result.
+- `1.496e8` is **scientific notation** and means $1.496 \times 10^8$. It is useful for the very large and very small numbers in astronomy.
+- Dividing with `/` always gives a float, even when the answer is a whole number. For example, `6 / 2` gives `3.0`.
+- To get an integer in division, use `//`. This operator drops the decimal part, not round to the nearest whole number. For example, `7 // 2` gives `3`, even though `7 / 2` is `3.5`.
+- Computers store most decimal numbers as very close approximations. This is why `0.1 + 0.2` gives `0.30000000000000004`. It is not a mistake in your code. Use `round()` to display a tidier result.
 
 <br> 
 
-#### Complex (`complex`)
+#### - Complex (`complex`)
 
-A **complex number** has a real part and an imaginary part. Python uses `j` for the imaginary unit, where maths usually uses `i`.
+A **complex number** has a real part and an imaginary part. Python uses `j` for the imaginary unit, where maths usually uses `i`. For a complex number, `abs()` (i.e. take absolute value) gives its size (modulus). You will not use complex numbers often in this course, but they are used in areas such as radio astronomy and signal processing.
 
 ```python
 z = 2 + 3j
@@ -238,56 +237,42 @@ Output:
 5.0
 ```
 
-For a complex number, `abs()` gives its size (modulus). You won't need complex numbers often in this course, but they are used in areas such as radio astronomy and signal processing.
-
 <br> 
 
-#### String (`str`)
+#### - String (`str`)
 
-A **string** is text. Put it inside single or double quotes. Both work, but use the same kind at the start and end.
+A **string** is text. Put it inside single or double quotes. Both work, but keep it consistent throughout your program.
 
 ```python
 star = "Sirius"
 constellation = 'Canis Major'
 
 print(star + " is in " + constellation)
-print(len(star))
+print(len(constellation))
 print(star.upper())
+print(constellation.lower())
 ```
 
 Output:
 
 ```text
 Sirius is in Canis Major
-6
+11
 SIRIUS
+canis major
 ```
+{: .note }
+> - `+` joins strings together.
+> - `len()` counts the characters, including spaces.
+> - `.upper()` and `.lower()` gives a copy in capital letters and in lower letters, respectively. 
 
-- `+` joins strings together.
-- `len()` counts the characters, including spaces.
-- `.upper()` gives a copy in capital letters.
 
-To put variables inside text, use an **f-string**. Write `f` before the quotes and put the variable names in curly brackets:
-
-```python
-magnitude = -1.46
-print(f"{star} has a magnitude of {magnitude}")
-```
-
-Output:
-
-```text
-Sirius has a magnitude of -1.46
-```
-
-{: .warning }
-You cannot use `+` to join a string and a number: `"Magnitude: " + 4.5` gives a `TypeError`. Use an f-string, or convert the number first with `str(4.5)`.
 
 <br> 
 
-#### Boolean (`bool`)
+#### - Boolean (`bool`)
 
-A **Boolean** has only two possible values: `True` or `False`. Comparisons give you a Boolean:
+A **Boolean** has only two possible values: `True` (1) or `False` (0). Comparisons give you a Boolean:
 
 ```python
 magnitude = 4.5
@@ -324,7 +309,8 @@ True
 ```
 
 {: .warning }
-Write `True` and `False` with a capital letter and no quotes. `true` gives a `NameError`, and `"True"` is a string.
+- Write `True` and `False` with a capital letter and no quotes. `true` gives a `NameError`, and `"True"` is a string.
+
 
 {: .question }
 > Read the code before running it. What type is each result? Use `type()` to check your answers.
