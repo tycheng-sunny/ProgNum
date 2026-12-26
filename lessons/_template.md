@@ -1,7 +1,6 @@
 ---
 layout: default
 title: Lesson title
-parent: Lessons
 nav_order: 3
 description: One sentence about this lesson
 ---

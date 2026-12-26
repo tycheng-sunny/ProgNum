@@ -1,7 +1,6 @@
 ---
 layout: default
 title: Custom functions
-parent: Lessons
 nav_order: 2
 description: Write your own functions with parameters, return values and docstrings
 ---
@@ -330,4 +329,4 @@ Output:
 
 ---
 
-Previous: [Python variables and statements]({{ '/lessons/variables-and-statements/' | relative_url }})
+Previous: [Python variables and statements]({{ '/variables-and-statements/' | relative_url }})

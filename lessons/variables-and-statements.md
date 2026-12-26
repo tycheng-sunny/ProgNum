@@ -1,7 +1,6 @@
 ---
 layout: default
 title: Python variables and statements
-parent: Lessons
 nav_order: 1
 description: Create variables, choose good names and understand basic data types
 ---
@@ -301,4 +300,4 @@ Output:
 
 ---
 
-Next: [Custom functions]({{ '/lessons/custom-functions/' | relative_url }})
+Next: [Custom functions]({{ '/custom-functions/' | relative_url }})

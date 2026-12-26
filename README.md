@@ -1,4 +1,4 @@
-# ProgNum: Basic Python Programming for Astronomers
+# ProgNum supplementary materials: Basic Python Programming for Astronomers
 
 Course website: <https://tycheng-sunny.github.io/ProgNum>
 
