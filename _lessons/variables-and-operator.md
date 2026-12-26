@@ -183,8 +183,8 @@ Output:
 ```
 
 {: .warning }
-- In Python, you can use underscores (`_`) to make large numbers easier to read, but don't use commas.
-- `int()` does not round to the nearest whole number. It removes the decimal part, so `int(4.9)` gives `4`. Use `round()` to round a number.
+> - In Python, you can use underscores (`_`) to make large numbers easier to read, but don't use commas.
+> - `int()` does not round to the nearest whole number. It removes the decimal part, so `int(4.9)` gives `4`. Use `round()` to round a number.
 
 <br> 
 

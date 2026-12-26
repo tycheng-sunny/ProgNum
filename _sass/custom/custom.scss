@@ -71,3 +71,10 @@ summary {
   text-transform: none;
   letter-spacing: normal;
 }
+
+// Warning box
+.main-content .warning {
+  border: 2px solid #911d1d;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+}
