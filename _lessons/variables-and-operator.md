@@ -480,7 +480,7 @@ Operators in groups 3 and 4 are worked out from left to right.
 > 
 > <details markdown="block">
 > <summary>Show answer</summary>
-
+>
 > Output:
 >
 > ```text
