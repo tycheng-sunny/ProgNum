@@ -409,23 +409,25 @@ Output:
 <br>
 
 {: .question }
->```python
->total_minutes = 500
->hours = total_minutes // 60
->minutes = total_minutes % 60
->
->print(hours, "hours and", minutes, "minutes")
->```
+> 
+> Convert 500 minutes into hours and remaining minutes.
 >
 > <details markdown="block">
 > <summary>Show answer</summary>
+> 
+> ```python
+> total_minutes = 500
+> hours = total_minutes // 60
+> minutes = total_minutes % 60
 >
->Output:
+> print(hours, "hours and", minutes, "minutes")
+> ```
 >
->```text
->8 hours and 20 minutes
->```
+> Output:
 >
+> ```text
+> 8 hours and 20 minutes
+> ```
 >
 > </details>
 
