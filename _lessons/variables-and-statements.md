@@ -6,7 +6,7 @@ description: Create variables, choose good names and understand basic data types
 ---
 
 # Variables and Operators
-{: .no_toc .text-delta}
+{: .no_toc}
 
 
 ## Table of Contents
