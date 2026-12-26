@@ -48,3 +48,8 @@ summary {
   border-radius: 8px;
   padding: 1rem 1.25rem;
 }
+// Question box title
+.main-content .question::before {
+  font-size: 1.25rem;
+  text-transform: none;
+}
