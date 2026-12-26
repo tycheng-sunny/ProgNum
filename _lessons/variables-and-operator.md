@@ -261,6 +261,8 @@ Sirius is in Canis Major
 SIRIUS
 canis major
 ```
+
+
 {: .note }
 > - `+` joins strings together.
 > - `len()` counts the characters, including spaces.
@@ -313,7 +315,7 @@ True
 
 
 {: .question }
-> Read the code before running it. What type is each result? Use `type()` to check your answers.
+> Read the code before running it. What are the outputs and what type is each result? Use `type()` to check your answers.
 >
 > ```python
 > a = 10
@@ -335,7 +337,7 @@ True
 > </details>
 
 
----
+<br>
 
 ### ☀️ Using variables in calculations
 
