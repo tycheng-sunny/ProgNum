@@ -1,17 +1,15 @@
 ---
 layout: default
-title: Python variables and statements
+title: Variables and Operators
 nav_order: 1
 description: Create variables, choose good names and understand basic data types
 ---
 
-# Python variables and statements
-{: .no_toc }
+# Variables and Operators
+{: .no_toc .text-delta}
 
-A **variable** is a name that refers to a value. A **statement** is an instruction that Python carries out. Almost every program you write will use both.
 
-## Contents
-{: .no_toc .text-delta }
+## Table of Contents
 
 1. TOC
 {:toc}
@@ -300,4 +298,4 @@ Output:
 
 ---
 
-Next: [Custom functions]({{ '/custom-functions/' | relative_url }})
+<!-- Next: [Custom functions]({{ '/custom-functions/' | relative_url }}) -->
