@@ -1,0 +1,304 @@
+---
+layout: default
+title: Python variables and statements
+parent: Lessons
+nav_order: 1
+description: Create variables, choose good names and understand basic data types
+---
+
+# Python variables and statements
+{: .no_toc }
+
+A **variable** is a name that refers to a value. A **statement** is an instruction that Python carries out. Almost every program you write will use both.
+
+## Contents
+{: .no_toc .text-delta }
+
+1. TOC
+{:toc}
+
+---
+
+## 🌱 What is a variable?
+
+You create a variable with `=`, which is called the **assignment operator**. The name goes on the left and the value goes on the right.
+
+```python
+star = "Sirius"
+distance_ly = 8.6
+
+print(star)
+print(distance_ly)
+```
+
+Output:
+
+```text
+Sirius
+8.6
+```
+
+In Python, `=` does not mean "is equal to" as it does in maths. It means "work out the right-hand side, then give it the name on the left". To check whether two values are equal, use `==`.
+
+### Using variables in calculations
+
+Once a variable exists, you can use its name in place of the value:
+
+```python
+distance_pc = distance_ly / 3.26
+print(star, "is", round(distance_pc, 2), "parsecs away")
+```
+
+Output:
+
+```text
+Sirius is 2.64 parsecs away
+```
+
+{: .note }
+In Jupyter, variables are shared between cells. If you restart the kernel, they are cleared and you need to run the cells again.
+
+## 🌱 Choosing variable names
+
+A variable name:
+
+- can contain letters, numbers and underscores (`_`), but no spaces
+- cannot start with a number
+- is case-sensitive, so `star` and `Star` are different
+- cannot be a Python keyword, such as `if`, `for` or `class`
+
+| Name | Allowed? | Why |
+|:--|:--|:--|
+| `star_mass` | Yes | Clear, with an underscore between words |
+| `star2` | Yes | The number is not at the start |
+| `2nd_star` | No | Starts with a number |
+| `star mass` | No | Contains a space |
+| `class` | No | Python keyword |
+
+{: .tip }
+Choose names that explain the value, and include the unit when there is one. `distance_pc` is much more helpful than `d`.
+
+{: .warning }
+Avoid the names of built-in functions, such as `print`, `type` and `sum`. Python allows it, but the original function then stops working in your notebook until you restart the kernel.
+
+## 🌱 Types of value
+
+Every value has a **type**. These are the four you will meet first:
+
+| Type | What it is | Example |
+|:--|:--|:--|
+| `int` | Whole number | `planets = 8` |
+| `float` | Decimal number | `magnitude = -1.46` |
+| `str` | Text, in quotes (a "string") | `star = "Sirius"` |
+| `bool` | True or false | `is_visible = True` |
+
+Use `type()` to check:
+
+```python
+planets = 8
+magnitude = -1.46
+
+print(type(planets))
+print(type(magnitude))
+print(type("8"))
+```
+
+Output:
+
+```text
+<class 'int'>
+<class 'float'>
+<class 'str'>
+```
+
+The quotes matter: `8` is a number, but `"8"` is text. You can convert between types with `int()`, `float()` and `str()`.
+
+```python
+print(8 + 8)
+print("8" + "8")
+print(int("8") + 8)
+```
+
+Output:
+
+```text
+16
+88
+16
+```
+
+## 🌱 Expressions and statements
+
+An **expression** is a piece of code that gives a value, such as `8.6 / 3.26`. A **statement** is a complete instruction, and it often contains expressions.
+
+| Code | What it is | What happens |
+|:--|:--|:--|
+| `2 + 3` | Expression | Gives the value 5 |
+| `x = 2 + 3` | Assignment statement | Stores 5 as `x` and displays nothing |
+| `import math` | Import statement | Loads the `math` module |
+
+Python runs statements from top to bottom, usually with one on each line. Anything after `#` is a **comment**: a note for people, which Python ignores.
+
+{: .note }
+In Jupyter, if the last line of a cell is an expression, its value is displayed automatically. In other places, use `print()`.
+
+## 🌱 Changing a variable
+
+Assigning a new value replaces the old one:
+
+```python
+stars_observed = 10
+stars_observed = stars_observed + 5
+print(stars_observed)
+
+stars_observed += 5    # a shorter way to add 5
+print(stars_observed)
+```
+
+Output:
+
+```text
+15
+20
+```
+
+`stars_observed = stars_observed + 5` would make no sense in maths. In Python, the right-hand side is worked out first using the old value, and the result becomes the new value.
+
+### Other variables do not update by themselves
+
+Follow this program one line at a time. The table shows what Python remembers after each line.
+
+```python
+distance_ly = 8.6
+distance_pc = distance_ly / 3.26
+distance_ly = 25
+print(round(distance_pc, 2))
+```
+
+| After this line | `distance_ly` | `distance_pc` |
+|:--|:--|:--|
+| `distance_ly = 8.6` | 8.6 | does not exist yet |
+| `distance_pc = distance_ly / 3.26` | 8.6 | 2.638... |
+| `distance_ly = 25` | **25** | 2.638... (not changed) |
+
+Output:
+
+```text
+2.64
+```
+
+To update `distance_pc`, you would need to run the calculation again.
+
+## 🔧 Common errors
+
+Everyone gets errors. Read the last line of the message first, as it usually tells you what went wrong.
+
+| Code | Error | How to fix it |
+|:--|:--|:--|
+| `print(Star)` | `NameError` | Check spelling and capital letters, and that you ran the cell that creates the variable |
+| `2nd_star = "Vega"` | `SyntaxError` | Don't start a name with a number |
+| `"8.6" + 1` | `TypeError` | Convert the text first: `float("8.6") + 1` |
+
+## ✏️ Try it yourself
+
+### 1. Predict the output
+
+Read the code before running it. What should the output be?
+
+```python
+a = 5
+b = a
+a = 7
+print(a, b)
+```
+
+<details markdown="block">
+<summary>Show answer</summary>
+
+```text
+7 5
+```
+
+`b` was given the value 5. Changing `a` later does not affect it.
+
+</details>
+
+### 2. Describe a planet
+
+Create three variables for Mars: its name, its number of moons (2) and its average distance from the Sun (1.52 au). Print them, then check the type of each one.
+
+<details markdown="block">
+<summary>Show answer</summary>
+
+```python
+planet = "Mars"
+moons = 2
+distance_au = 1.52
+
+print(planet, moons, distance_au)
+print(type(planet), type(moons), type(distance_au))
+```
+
+Output:
+
+```text
+Mars 2 1.52
+<class 'str'> <class 'int'> <class 'float'>
+```
+
+</details>
+
+### 3. Find the mistakes
+
+This code has two mistakes. Can you fix them?
+
+```python
+light speed = 299792.458
+print(Light_speed)
+```
+
+<details markdown="block">
+<summary>Show answer</summary>
+
+The first name contains a space, and the second uses a capital `L`.
+
+```python
+light_speed = 299792.458
+print(light_speed)
+```
+
+Output:
+
+```text
+299792.458
+```
+
+</details>
+
+### 4. How long does sunlight take to reach Earth?
+
+The Sun is about 149.6 million km away, and light travels at 299,792.458 km per second. Use variables to calculate the travel time in minutes.
+
+<details markdown="block">
+<summary>Show answer</summary>
+
+```python
+distance_km = 149.6e6    # 149.6 million
+light_speed_km_s = 299792.458
+
+time_s = distance_km / light_speed_km_s
+time_min = time_s / 60
+print(round(time_min, 2), "minutes")
+```
+
+Output:
+
+```text
+8.32 minutes
+```
+
+</details>
+
+---
+
+Next: [Custom functions]({{ '/lessons/custom-functions/' | relative_url }})
