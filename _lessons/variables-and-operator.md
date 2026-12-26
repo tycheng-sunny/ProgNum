@@ -611,19 +611,51 @@ True
 
 <br> 
 
-### 🌱 Order of operations
+### 🌱 Identity operators
 
-When an expression has several operators, Python works them out in this order:
+`==` checks whether two values are **equal**. `is` checks whether two names refer to the **same object**.
 
-1. Brackets `( )`
-2. Powers `**`
-3. `*`, `/`, `//`, `%`
-4. `+`, `-`
-5. Comparisons and membership, such as `<`, `==` and `in`
-6. `not`
-7. `and`
-8. `or`
+```python
+a = 5
+b = 5.0
+c = a
 
+print(a == b)    # equal values
+print(a is b)    # but different objects: an int and a float
+print(a is c)    # two names for the same object
+```
+
+Output:
+
+```text
+True
+False
+True
+```
+
+
+#### - Checking for `None`
+
+The most common use of `is` is to check whether a variable has **no value**:
+
+```python
+distance = None
+
+print(distance is None)
+print(distance is not None)
+```
+
+Output:
+
+```text
+True
+False
+```
+
+{: .note }
+Use `==` to compare numbers and strings, and `is` to check for `None`. Using `is` with numbers or strings may sometimes appear to work, but it is not reliable.
+
+<br>
 
 ### 🔧 Common errors
 
