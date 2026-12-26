@@ -51,6 +51,16 @@ callouts:
     title: Watch out
     color: red
 
+collections:
+  lessons:
+    output: true
+    permalink: /lessons/:name/
+
+just_the_docs:
+  collections:
+    lessons:
+      name: Contents
+
 compress_html:
   clippings: all
   comments: all
