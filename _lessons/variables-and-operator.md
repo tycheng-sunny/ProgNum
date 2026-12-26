@@ -85,7 +85,6 @@ Output:
 > c = a + b
 > b = c - 1
 > a = b
-> c += a
 >
 > print(a, b, c)
 > ```
@@ -101,23 +100,10 @@ Output:
 > | `c = a + b` | 5 | 2 | **7** |
 > | `b = c - 1` | 5 | **6** | 7 |
 > | `a = b` | **6** | 6 | 7 |
-> | `c += a` | 6 | 6 | **13** |
 >
-> It prints `6 6 13`.
+> It prints `6 6 7`.
 >
 > </details>
-
-
-## 🔧 Common errors
-
-Everyone gets errors. Read the last line of the message first, as it usually tells you what went wrong.
-
-| Code | Error | How to fix it |
-|:--|:--|:--|
-| `print(Star)` | `NameError` | Check spelling and capital letters, and that you ran the cell that creates the variable |
-| `2nd_star = "Vega"` | `SyntaxError` | Don't start a name with a number |
-| `"8.6" + 1` | `TypeError` | Convert the text first: `float("8.6") + 1` |
-
 
 
 <br>
