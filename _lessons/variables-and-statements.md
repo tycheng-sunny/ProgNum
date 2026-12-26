@@ -53,6 +53,63 @@ unvierse_age = 1.38e10
 
 <br>
 
+### ✏️ Update a variable
+
+In Python, to change the value a variable represents is easy -- simply assigning a new value to the same name to replace the old value. 
+
+```python
+stars_observed = 10
+stars_observed = stars_observed + 5
+print(stars_observed)
+```
+
+Output:
+
+```text
+15
+```
+
+`stars_observed = stars_observed + 5` would make no sense in maths. In Python, the right-hand side is worked out first using the old value, and the result becomes the new value.
+
+### Other variables do not update by themselves
+
+Follow this program one line at a time. The table shows what Python remembers after each line.
+
+```python
+distance_ly = 8.6
+distance_pc = distance_ly / 3.26
+distance_ly = 25
+print(round(distance_pc, 2))
+```
+
+| After this line | `distance_ly` | `distance_pc` |
+|:--|:--|:--|
+| `distance_ly = 8.6` | 8.6 | does not exist yet |
+| `distance_pc = distance_ly / 3.26` | 8.6 | 2.638... |
+| `distance_ly = 25` | **25** | 2.638... (not changed) |
+
+Output:
+
+```text
+2.64
+```
+
+To update `distance_pc`, you would need to run the calculation again.
+
+## 🔧 Common errors
+
+Everyone gets errors. Read the last line of the message first, as it usually tells you what went wrong.
+
+| Code | Error | How to fix it |
+|:--|:--|:--|
+| `print(Star)` | `NameError` | Check spelling and capital letters, and that you ran the cell that creates the variable |
+| `2nd_star = "Vega"` | `SyntaxError` | Don't start a name with a number |
+| `"8.6" + 1` | `TypeError` | Convert the text first: `float("8.6") + 1` |
+
+
+
+<br>
+
 ### ✏️ Variables data type
 
 A variable can hold text, a number, a true/false value and more. Each kind of value has its own **data type**, and Python works out the type automatically when you create the variable. The most common types are listed below, but Python also allows users to create their own.
@@ -293,7 +350,9 @@ Write `True` and `False` with a capital letter and no quotes. `true` gives a `Na
 > </details>
 
 
-### Using variables in calculations
+---
+
+### ✏️ Using variables in calculations
 
 Once a variable exists, you can use its name in place of the value:
 
@@ -325,62 +384,8 @@ Python runs statements from top to bottom, usually with one on each line. Anythi
 {: .note }
 In Jupyter, if the last line of a cell is an expression, its value is displayed automatically. In other places, use `print()`.
 
-## 🌱 Changing a variable
 
-Assigning a new value replaces the old one:
 
-```python
-stars_observed = 10
-stars_observed = stars_observed + 5
-print(stars_observed)
-
-stars_observed += 5    # a shorter way to add 5
-print(stars_observed)
-```
-
-Output:
-
-```text
-15
-20
-```
-
-`stars_observed = stars_observed + 5` would make no sense in maths. In Python, the right-hand side is worked out first using the old value, and the result becomes the new value.
-
-### Other variables do not update by themselves
-
-Follow this program one line at a time. The table shows what Python remembers after each line.
-
-```python
-distance_ly = 8.6
-distance_pc = distance_ly / 3.26
-distance_ly = 25
-print(round(distance_pc, 2))
-```
-
-| After this line | `distance_ly` | `distance_pc` |
-|:--|:--|:--|
-| `distance_ly = 8.6` | 8.6 | does not exist yet |
-| `distance_pc = distance_ly / 3.26` | 8.6 | 2.638... |
-| `distance_ly = 25` | **25** | 2.638... (not changed) |
-
-Output:
-
-```text
-2.64
-```
-
-To update `distance_pc`, you would need to run the calculation again.
-
-## 🔧 Common errors
-
-Everyone gets errors. Read the last line of the message first, as it usually tells you what went wrong.
-
-| Code | Error | How to fix it |
-|:--|:--|:--|
-| `print(Star)` | `NameError` | Check spelling and capital letters, and that you ran the cell that creates the variable |
-| `2nd_star = "Vega"` | `SyntaxError` | Don't start a name with a number |
-| `"8.6" + 1` | `TypeError` | Convert the text first: `float("8.6") + 1` |
 
 ## ✏️ Try it yourself
 
