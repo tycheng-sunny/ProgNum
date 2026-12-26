@@ -71,6 +71,8 @@ Output:
 
 `stars_observed = stars_observed + 5` would make no sense in maths. In Python, the code runs from top to bottom, one line at a time. The first line sets `stars_observed` to `10`, so the second line can be read as `stars_observed = 10 + 5`. Python works out the right-hand side first, then stores the result, `15`, as the new value of `stars_observed`.
 
+<br>
+
 {: .question }
 > **Practical: Follow the chain**
 >
@@ -157,6 +159,8 @@ A variable can hold text, a number, a true/false value and more. Each kind of va
 > print(type("8"))
 > ```
 >
+> <details markdown="block">
+> <summary>Show answer</summary>
 > Output:
 >
 > ```text
@@ -167,7 +171,6 @@ A variable can hold text, a number, a true/false value and more. Each kind of va
 > ```
 >
 > Note that putting quotes around a value makes it a string (`str`). So `8` is a number, but `"8"` is text.
->
 > You can convert between types with `int()`, `float()` and `str()`. Give it a try!
 
 
