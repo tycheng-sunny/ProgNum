@@ -63,9 +63,7 @@ A variable can hold text, a number, a true/false value and more. Each kind of va
 | Dictionary | `dict` | Pairs of names (keys) and values | `vega = {"magnitude": 0.03, "distance_ly": 25}` |
 | None | `NoneType` | No value | `result = None` |
 
-{: .note }
-Focus on the first four for now. We will use the others later in the course.
-
+<br>
 
 {: .question }
 > **Practical: Check the data types of variables**

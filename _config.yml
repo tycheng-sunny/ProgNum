@@ -43,7 +43,7 @@ enable_copy_code_button: true
 callouts:
   note:
     title: Note
-    color: blue
+    color: purple
   tip:
     title: Tip
     color: green
@@ -52,7 +52,7 @@ callouts:
     color: red
   question:
     title: Practicals
-    color: yellow
+    color: blue
 
 collections:
   lessons:
