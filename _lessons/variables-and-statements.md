@@ -21,6 +21,8 @@ description: Create variables, choose good names and understand basic data types
 <br>
 **Variables** are named entities in a program that store values. In Python, a variable is a name that refers to a value. 
 
+<br>
+
 ### ✏️ Naming variables
 
 When choosing a variable name, it is good practice to use a name that describes the value it represents, or a symbol that corresponds to a physical quantity in a mathematical or scientific formula. The choice is yours, but Python has a few naming rules that you must follow: 
@@ -36,6 +38,8 @@ For readability, it is recommended to use lowercase letters for variable names. 
 
 For scientific calculations, it is also common to use single-letter variable names corresponding to conventional mathematical or physical quantities, such as `m` for mass, `r` for radius, or `t` for time. Either approach is fine, as long as your variable names are clear and meaningful for not only you but also other potential readers. 
 
+<br>
+
 ### ✏️ Assign values to variables
 
 A value is assigned to a variable using the equals sign (`=`), known as the **assignment operator**. In Python, `=` does not mean "is equal to" as it does in maths.  It means "work out the expression/values on the right-hand side, then give it the name on the left".  
@@ -46,6 +50,8 @@ If checking whether two values are equal, use `==` in Python.
 sun_mass = 1.989e30
 unvierse_age = 1.38e10
 ```
+
+<br>
 
 ### ✏️ Variables data type
 
@@ -66,6 +72,7 @@ A variable can hold text, a number, a true/false value and more. Each kind of va
 <br>
 
 {: .question }
+>
 > **Practical: Check the data types of variables**
 >
 > In a new cell in your Jupyter notebook, create a few variables. Then use `type()` to check their data types.
