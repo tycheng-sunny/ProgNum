@@ -10,6 +10,7 @@ description: Create variables, choose good names and understand basic data types
 
 
 ## Table of Contents
+{: .no_toc}
 
 1. TOC
 {:toc}
@@ -18,21 +19,21 @@ description: Create variables, choose good names and understand basic data types
 
 ## Python variables
 
-`Variables` are named entities in a program that store values. In Python, a variable is a name that refers to a value. 
+**Variables** are named entities in a program that store values. In Python, a variable is a name that refers to a value. 
 
 When choosing a variable name, it is good practice to use a name that describes the value it represents, or a symbol that corresponds to a physical quantity in a mathematical or scientific formula. The choice is yours, but Python has a few naming rules that you must follow: 
 
-- A variable name must start with a letter or an underscore (_)
+- A variable name must start with a letter or an underscore (`_`)
 - A variable name cannot start with a number
-- A variable name can only contain letters (A–Z, a–z), numbers (0–9), and underscores (_)
+- A variable name can only contain letters (`A–Z`, `a–z`), numbers (`0–9`), and underscores (`_`)
 - Variable names are case-sensitive. For example, `Sunmass`, `sunmass`, and `SunMass` are treated as three different variables
 - A variable name cannot be a **Python keyword** (a reserved word with a special meaning in Python), such as `if`, `for`, `while`, or `class`
 
-For readability, it is recommended to use lowercase letters for variable names. If a name consists of multiple words, separate them with underscores (_). For example: `mass`, `sun_mass`, `orbital_period`, `stellar_temperature`. 
+For readability, it is recommended to use lowercase letters for variable names. If a name consists of multiple words, separate them with underscores (`_`). For example: `mass`, `sun_mass`, `orbital_period`, `stellar_temperature`. 
 
 For scientific calculations, it is also common to use single-letter variable names corresponding to conventional mathematical or physical quantities, such as `m` for mass, `r` for radius, or `t` for time. Either approach is fine, as long as your variable names are clear and meaningful for not only you but also other potential readers. 
 
-### Assing values to variables
+### 📝 Assign values to variables
 
 A value is assigned to a variable using the equals sign (`=`), known as the **assignment operator**. In Python, `=` does not mean "is equal to" as it does in maths.  It means "work out the expression/values on the right-hand side, then give it the name on the left".  
 
