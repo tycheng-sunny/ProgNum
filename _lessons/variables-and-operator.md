@@ -494,124 +494,142 @@ Operators in groups 3 and 4 are worked out from left to right.
 
 <br>
 
-## 🌱 Expressions and statements
+### 🌱 Assignment operators
 
-An **expression** is a piece of code that gives a value, such as `8.6 / 3.26`. A **statement** is a complete instruction, and it often contains expressions.
+These operators update a variable using its current value:
 
-| Code | What it is | What happens |
+| Operator | Example | Same as |
 |:--|:--|:--|
-| `2 + 3` | Expression | Gives the value 5 |
-| `x = 2 + 3` | Assignment statement | Stores 5 as `x` and displays nothing |
-| `import math` | Import statement | Loads the `math` module |
+| `+=` | `x += 5` | `x = x + 5` |
+| `-=` | `x -= 5` | `x = x - 5` |
+| `*=` | `x *= 5` | `x = x * 5` |
+| `/=` | `x /= 5` | `x = x / 5` |
 
-Python runs statements from top to bottom, usually with one on each line. Anything after `#` is a **comment**: a note for people, which Python ignores.
+```python
+images = 10
+images += 5
+images *= 2
+print(images)
+```
+
+Output:
+
+```text
+30
+```
+
+{: .warning }
+Write `+=`, not `=+`. Python reads `x =+ 5` as `x = +5`, so it sets `x` to 5 without giving an error.
+
+<br>
+
+### 🌱 Comparison operators
+
+These operators compare two values and give a Boolean, `True` or `False`:
+
+| Operator | Meaning |
+|:--|:--|
+| `==` | Equal to |
+| `!=` | Not equal to |
+| `<` and `>` | Less than, greater than |
+| `<=` and `>=` | Less than or equal to, greater than or equal to |
+
+```python
+magnitude = 4.5
+
+print(magnitude < 6)
+print(magnitude == 6)
+print(0 < magnitude < 6)    # checks a range
+```
+
+Output:
+
+```text
+True
+False
+True
+```
 
 {: .note }
-In Jupyter, if the last line of a cell is an expression, its value is displayed automatically. In other places, use `print()`.
+Avoid using `==` with floats. `0.1 + 0.2 == 0.3` gives `False`, because computers store most decimal numbers as close approximations. Use `round(0.1 + 0.2, 2) == 0.3` instead.
 
+<br>
 
+### 🌱 Logical operators
 
+These operators combine or reverse Booleans:
 
-## ✏️ Try it yourself
+| Operator | Gives `True` when |
+|:--|:--|
+| `and` | Both sides are true |
+| `or` | At least one side is true |
+| `not` | The value is false |
 
-### 1. Predict the output
-
-Read the code before running it. What should the output be?
-
-```python
-a = 5
-b = a
-a = 7
-print(a, b)
-```
-
-<details markdown="block">
-<summary>Show answer</summary>
-
-```text
-7 5
-```
-
-`b` was given the value 5. Changing `a` later does not affect it.
-
-</details>
-
-### 2. Describe a planet
-
-Create three variables for Mars: its name, its number of moons (2) and its average distance from the Sun (1.52 au). Print them, then check the type of each one.
-
-<details markdown="block">
-<summary>Show answer</summary>
+For example, you can check whether a star is high enough above the horizon to observe on a clear night:
 
 ```python
-planet = "Mars"
-moons = 2
-distance_au = 1.52
+altitude_deg = 30
+is_cloudy = False
 
-print(planet, moons, distance_au)
-print(type(planet), type(moons), type(distance_au))
+print(altitude_deg > 20 and not is_cloudy)
+print(altitude_deg > 50 or is_cloudy)
 ```
 
 Output:
 
 ```text
-Mars 2 1.52
-<class 'str'> <class 'int'> <class 'float'>
+True
+False
 ```
 
-</details>
+{: .note }
+You may also see `&`, `|` and `~` in Python code. These are **bitwise operators**, which work differently from `and`, `or` and `not`, although they can sometimes appear to work similarly. We will use bitwise operators later when filtering NumPy arrays. To avoid confusion at this stage, we will not discuss them in detail here.
 
-### 3. Find the mistakes
+<br>
 
-This code has two mistakes. Can you fix them?
+### 🌱 Membership operators
 
-```python
-light speed = 299792.458
-print(Light_speed)
-```
+`in` checks whether something is inside a value, and `not in` checks whether it is not. 
 
-<details markdown="block">
-<summary>Show answer</summary>
-
-The first name contains a space, and the second uses a capital `L`.
+The following example check whether a specific string exists (or not) in the target string. 
 
 ```python
-light_speed = 299792.458
-print(light_speed)
+star = "Alpha Centauri"
+
+print("Alpha" in star)
+print("alpha" in star)
+print("Beta" not in star)
 ```
 
 Output:
 
 ```text
-299792.458
+True
+False
+True
 ```
 
-</details>
+<br> 
 
-### 4. How long does sunlight take to reach Earth?
+### 🌱 Order of operations
 
-The Sun is about 149.6 million km away, and light travels at 299,792.458 km per second. Use variables to calculate the travel time in minutes.
+When an expression has several operators, Python works them out in this order:
 
-<details markdown="block">
-<summary>Show answer</summary>
+1. Brackets `( )`
+2. Powers `**`
+3. `*`, `/`, `//`, `%`
+4. `+`, `-`
+5. Comparisons and membership, such as `<`, `==` and `in`
+6. `not`
+7. `and`
+8. `or`
 
-```python
-distance_km = 149.6e6    # 149.6 million
-light_speed_km_s = 299792.458
 
-time_s = distance_km / light_speed_km_s
-time_min = time_s / 60
-print(round(time_min, 2), "minutes")
-```
+### 🔧 Common errors
 
-Output:
-
-```text
-8.32 minutes
-```
-
-</details>
-
----
-
-<!-- Next: [Custom functions]({{ '/custom-functions/' | relative_url }}) -->
+| Code | What happens | How to fix it |
+|:--|:--|:--|
+| `5 / 0` | `ZeroDivisionError` | Check the value you are dividing by |
+| `"5" + 2` | `TypeError` | Convert the text: `int("5") + 2` |
+| `2(3 + 4)` | `TypeError` | Write the `*`: `2 * (3 + 4)` |
+| `3 ^ 2` | Gives `1`, with no error | Use `3 ** 2` |
