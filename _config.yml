@@ -13,7 +13,7 @@
 # you will see them accessed via {{ site.title }}, {{ site.github_repo }}, and so on.
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
-title: ProgNum
+title: ProgNum: Basic Python Programming for Astronomers
 tagline: ProgNum
 description: description
 author: Ting-Yun (Sunny) Cheng
