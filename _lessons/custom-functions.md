@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Custom functions
-nav_order: 2
+nav_order: 3
 description: Write your own functions with parameters, return values and docstrings
 ---
 

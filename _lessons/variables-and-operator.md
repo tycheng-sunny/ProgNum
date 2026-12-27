@@ -340,7 +340,9 @@ True
 <br>
 
 ## Python Operators
+
 <br>
+
 Python provides several types of operators that allow you to perform calculations, compare values, and manipulate data. Operators are fundamental to writing Python expressions and building programs.
 
 In this tutorial, we will explore the main categories of Python operators, including:
