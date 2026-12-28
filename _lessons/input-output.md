@@ -115,20 +115,19 @@ with open("star_log.txt", "w") as log:
     print("Distance:", distance_ly, "light years", file=log)
 ```
 
-Nothing appears below the cell. Instead, Python creates a file called `star_log.txt` in the same folder as your notebook, containing:
+Nothing appears below the cell in Jupyter notebook. Instead, Python creates a file called `star_log.txt` in the same folder as your notebook, containing:
 
 ```text
 Star: Sirius
 Distance: 8.6 light years
 ```
 
-- `open("star_log.txt", "w")` opens the file for writing and creates it if it doesn't exist. See [Opening and reading files](#-opening-and-reading-files) for more details.
-- `as log` gives the opened file a name as a variable, so you can use it in `print()`.
-- `with` closes the file for you when the indented lines finish.
-
-{: .warning }
-`"w"` means "overwrite" which deletes anything already in the file. To add new lines to the end instead, use `"a"` (append). Details 
-
+{: .note }
+>
+> - `open("star_log.txt", "w")` opens the file for writing and creates it if it doesn't exist. See [Opening and reading files](#-opening-and-reading-files) for more details.
+> - `"w"` means "write" which overwrites anything already in the file. To add new lines to the end in a file instead, use `"a"` (append). 
+> - `as log` gives the opened file a name as a variable, so you can use it in `print()`.
+> - `with` closes the file for you when the indented lines finish.
 
 <br>
 
