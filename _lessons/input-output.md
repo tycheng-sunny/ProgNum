@@ -25,9 +25,12 @@ You now know how to do basic calculations with Python. In this content, you will
 
 ---
 
-## 🌱 Displaying output with `print()` function
+## Displaying with `print()` function
 
 `print()` is one of the most commonly used functions in Python, and you have already been using it throughout the previous tutorials. As its name suggests, it displays information, such as text and the values of variables, on the screen. You can print multiple values in a single call by separating them with commas. By default, Python inserts a space between each value.
+
+Python documentation at: [https://docs.python.org/3/builtins/functions.html#print](https://docs.python.org/3/builtins/functions.html#print)
+
 
 ```python
 star = "Sirius"
@@ -44,7 +47,19 @@ Star: Sirius Distance: 8.6
 
 <br>
 
-### - `sep` and `end`
+### 🌷 Arguments in `print()`
+
+An **argument** is a value you give to a function inside its brackets. As well as the values you want to display, `print()` accepts the following optional arguments. If you leave them out, Python uses the default.
+
+| Argument | What it controls | Default |
+|:--|:--|:--|
+| `sep` | What goes **between** the values | A space, `" "` |
+| `end` | What goes **after** the last value | A new line, `"\n"` |
+| `file` | **Where** the output goes | The screen |
+
+<br>
+
+#### - `sep` and `end`
 You can change how `print()` separates and ends its output. By default, `sep` is a space (`" "`), so Python puts a space between the values. `end` is a new line (`"\n"`), so the next `print()` starts on a new line.
 
 | Setting | What it controls | Normal value |
@@ -102,7 +117,7 @@ Loading... done
 
 <br>
 
-### Saving output to a file
+#### - Saving output to a file
 
 In the `print()` function, you can use the `file` argument to write the output to a text file instead of showing it on the screen. 
 
@@ -131,9 +146,141 @@ Distance: 8.6 light years
 
 <br>
 
-## 🌱 Combining text and variables with f-strings
 
-An **f-string** lets you put variables directly into text. Write `f` before the opening quote, and put each variable in curly brackets `{ }`:
+## More about strings
+
+The output of the `print()` function is always a text (`string`); the function coverts the value to text for display old, and the original variable does not change: a number is still a number in your program. As text is so important for output, this section introduces **strings** in more detail. 
+
+A **string** is a **sequence** of characters. A character can be a letter, a number, a symbol or a space.
+
+<br>
+
+### 🌷 String basics
+
+You can join strings, repeat them, and get one or more characters from them.
+
+<br>
+
+#### - Joining and repeating
+
+```python
+print("Alpha" + " " + "Centauri")
+print("-" * 10)
+```
+
+Output:
+
+```text
+Alpha Centauri
+----------
+```
+
+<br>
+
+#### - Getting a specific character from a string
+
+Each character has a position in a **sequence**, called its **index**. In Python, the index starts counting at **0**, not 1. If negative numbers are present, it count from the end. For example: 
+
+| Character | S | i | r | i | u | s |
+|:--|:--|:--|:--|:--|:--|:--|
+| Index | 0 | 1 | 2 | 3 | 4 | 5 |
+| Negative index | -6 | -5 | -4 | -3 | -2 | -1 |
+
+{: .note }
+**What is a sequence?** A sequence is a group of items kept in order, where each item has a numbered position. A string is a sequence of characters. Later, you will learn about other sequences, such as **lists** and **tuples**, which use indexes in the same way.
+
+To get a specific character, write its index in square brackets after the variable name:
+
+
+```python
+star = "Sirius"
+
+print(star[0])     # first character
+print(star[2])     # third character
+print(star[-1])    # last character
+```
+
+Output:
+
+```text
+S
+r
+s
+```
+
+<br>
+
+#### - Getting part of a string
+
+To get several characters from a string, use `[start:stop]`. This is called **slicing**. The character at `start` is included, but the one at `stop` is **not**: 
+
+```python
+date = "2026-12-28"
+
+print(date[0:4])
+print(date[5:7])
+print(date[8:])    # from index 8 to the end
+```
+
+Output:
+
+```text
+2026
+12
+28
+```
+
+If you leave out `start`, Python begins at the first character, so `date[:4]` also gives `2026`.
+
+{: .note }
+Slicing works the same way for all sequences, such as lists and tuples, which will be introduced next week. 
+
+<br>
+
+You can add a third number to a slice, called the **step**: `[start:stop:step]` in **slicing**. It tells Python how many positions to move each time.
+
+```python
+letters = "abcdefghijk"
+
+print(letters[1:10:2])
+```
+
+Output:
+
+```text
+bdfhj
+```
+
+
+<br> 
+
+### 🌷 String methods
+
+A **method** is a function that belongs to a value. Write it after the value, with a dot. In most of these examples, we use the string `name = "alphA Centauri"`:
+
+| Method | What it does | Example | Result |
+|:--|:--|:--|:--|
+| `.upper()` | Makes all letters capital | `name.upper()` | `"ALPHA CENTAURI"` |
+| `.lower()` | Makes all letters small | `name.lower()` | `"alpha centauri"` |
+| `.title()` | Starts each word with a capital and makes the other letters small | `name.title()` | `"Alpha Centauri"` |
+| `.strip()` | Removes spaces and new lines from both ends | `" Vega ".strip()` | `"Vega"` |
+| `.replace()` | Replaces some text | `name.replace("alphA", "Proxima")` | `"Proxima Centauri"` |
+| `.count()` | Counts how many times some text appears | `name.count("a")` | `2` |
+| `.find()` | Gives the index where some text starts, or `-1` if it isn't there | `name.find("C")` | `6` |
+| `.startswith()` | Checks how the string begins | `name.startswith("alpha")` | `False` |
+
+{: .note}
+Python treats `A` and `a` as different characters. Thus, `name.count("a")` gives `2`, not `3`, and `name.startswith("alpha")` gives `False`.
+
+{: .tip }
+To compare text without worrying about capitals, it could be useful to change text into small letters first: `"Vega".lower() == "vega"` gives `True`.
+
+<br>
+
+## f-strings formatting
+
+An **f-string** (short for *formatted string*) lets you put variables directly into text.  It is very useful for displaying results in the format you want. Write `f` before the opening quote, and put each variable in curly brackets `{ }`. 
+
 
 ```python
 star = "Sirius"
@@ -161,17 +308,13 @@ Output:
 Distance: 2.638036809815951 pc
 ```
 
-The answer is correct, but it has far too many digits. The next section shows how to fix this.
+<br>
 
-{: .warning }
-Don't forget the `f`. Without it, Python prints the brackets and the variable name instead of the value.
+### 🌷 Formatting numbers with f-strings
 
-## 🌱 Formatting numbers
-
-Add a colon and a **format code** after the variable name:
+Calculations often give more digits than you need, to control how a number is displayed, add a colon and a **format code** after the variable name. For example: 
 
 ```python
-distance_pc = 8.6 / 3.26
 print(f"{distance_pc:.2f}")
 ```
 
@@ -181,83 +324,200 @@ Output:
 2.64
 ```
 
-Here, `.2` means two decimal places and `f` means a normal decimal number. These are the most useful codes:
+Formatting just rounds the number for **display only**. The variable still keeps its full value, so your later calculations stay accurate.
 
-| Code | Meaning | Example | Output |
-|:--|:--|:--|:--|
-| `.2f` | 2 decimal places | `f"{2.638:.2f}"` | `2.64` |
-| `.0f` | No decimal places | `f"{2.638:.0f}"` | `3` |
-| `.2e` | Scientific notation | `f"{1.989e30:.2e}"` | `1.99e+30` |
-| `,` | Commas in large numbers | `f"{149600000:,}"` | `149,600,000` |
-| `.1%` | Percentage | `f"{0.456:.1%}"` | `45.6%` |
+<br>
 
-Scientific notation is very useful in astronomy. For example, `1.99e+30` means 1.99 × 10³⁰, the mass of the Sun in kilograms.
+#### - The format code
 
-{: .note }
-Formatting only changes how a number is **displayed**. The variable keeps its full value.
+The general pattern is:
 
-### Lining up columns
+```text
+{variable:width.precision type}
+```
 
-A number after the colon sets the **width**. Use `<` to align left and `>` to align right:
+Write it **without spaces**, such as `{distance_pc:10.3f}`. For example: 
+
+| Part | In `10.3f` | Meaning |
+|:--|:--|:--|
+| Width | `10` | Use at least 10 characters in total |
+| Precision | `.3` | Show 3 digits after the decimal point |
+| Type | `f` | Show a normal decimal number |
 
 ```python
-print(f"{'Star':<10}{'Magnitude':>10}")
-print(f"{'Sirius':<10}{-1.46:>10.2f}")
-print(f"{'Vega':<10}{0.03:>10.2f}")
+print(f"Distance: {distance_pc} pc")          # no format code
+print(f"Distance: {distance_pc:.3f} pc")      # precision only
+print(f"Distance: {distance_pc:10.3f} pc")    # width and precision
 ```
 
 Output:
 
 ```text
-Star       Magnitude
-Sirius         -1.46
-Vega            0.03
+Distance: 2.638036809815951 pc
+Distance: 2.638 pc
+Distance:      2.638 pc
 ```
 
-In `>10.2f`, the value is aligned right in a space 10 characters wide, with 2 decimal places.
+For the full list of codes, see the [Python documentation](https://docs.python.org/3/library/string.html#format-string-syntax). In the following subsections, we will introduce some commonly used codes. 
 
-## 🌱 Special characters and longer text
+<br>
 
-Some characters are written with a backslash, `\`:
+#### - Choosing the type and precision
+
+Here uses example `x = 1234.5678`:
+
+| Type | What it shows | Example | Output |
+|:--|:--|:--|:--|
+| `f` | Normal decimal number | `f"{x:.2f}"` | `1234.57` |
+| `e` | Scientific notation | `f"{x:.2e}"` | `1.23e+03` |
+| `g` | Normal or scientific notation, depending on the size | `f"{x:.3g}"` | `1.23e+03` |
+| `%` | Percentage (multiplies by 100) | `f"{0.456:.1%}"` | `45.6%` |
+| `d` | Integer | `f"{7:02d}"` | `07` |
+| None | All the digits needed | `f"{x}"` | `1234.5678` |
+
+- **Scientific notation** is useful for very large and very small numbers. `1.23e+03` means $1.23\times10^3$.
+- **For `f`, `e` and `%`,** the precision is the number of digits after the decimal point. 
+- **For `g`,** it is the total number of significant figures.
+- If a precision is not given, the `f`, `e`, `%`, and `g` types use **6**. For example, `f"{x:f}"` gives `1234.567800`.
+- **`02d`** adds a zero in front if needed, to make at least 2 digits. This is useful for times and dates.
+
+You can also add these before the precision:
+
+| Symbol | What it does | Example | Output |
+|:--|:--|:--|:--|
+| `,` | Adds commas to large numbers | `f"{x:,.1f}"` | `1,234.6` |
+| `+` | Always shows the sign | `f"{4.5:+.1f}"` | `+4.5` |
+
+{: .warning }
+These codes only work with numbers. `f"{'8.6':.2f}"` gives a `ValueError`, because `'8.6'` is a string. Convert it with `float()` first.
+
+<br>
+
+#### - Choosing the width and alignment
+
+The width adds spaces to fill the total number of characters. The `|` symbols below are only there to help you see them:
+
+```python
+print(f"|{distance_pc:10.3f}|")     # numbers align right by default when width is specified
+print(f"|{distance_pc:>10.3f}|")    # align right (enforced)
+print(f"|{distance_pc:<10.3f}|")    # align left
+print(f"|{distance_pc:^11.3f}|")    # centre
+```
+
+Output:
+
+```text
+|     2.638|
+|     2.638|
+|2.638     |
+|   2.638   |
+```
+
+{: .note}
+- If the number is longer than the width, Python shows the whole number and does not cut it off.
+
+<br> 
+
+All text aligns **left** by default. Use `<`, `>` and `^` to choose the alignment yourself, which makes it easy to line up a table:
+
+```python
+print(f"{'Star':<10}{'Magnitude':>10}{'Distance (pc)':>15}")
+print(f"{'Sirius':<10}{-1.46:>10.2f}{8.6 / 3.26:>15.2f}")
+print(f"{'Vega':<10}{0.03:>10.2f}{25 / 3.26:>15.2f}")
+```
+
+Output:
+
+```text
+Star       Magnitude  Distance (pc)
+Sirius         -1.46           2.64
+Vega            0.03           7.67
+```
+
+<br> 
+
+### 🌷 Backslash and escape characters
+
+A backslash `\` changes the meaning of the character after it. It has two uses:
+
+1. **To use a special character as normal text.** For example, a double quote ends a string that started with a double quote. To use a character like this as normal text, put a backslash `\` before it, such as `\"`.
+
+2. **To give a normal letter a special meaning.** For example, `n` is just a letter, but `\n` means starting a new line.
+
+These combinations are called **escape characters**:
 
 | Code | What it gives |
 |:--|:--|
 | `\n` | A new line |
-| `\t` | A tab |
-| `\"` | A double quote inside double quotes |
+| `\t` | A tab (a wide space) |
+| `\"` | A double quote |
+| `\'` | A single quote |
 | `\\` | A backslash |
 
 ```python
+print("The star is called \"Sirius\"")
 print("Star:\tSirius\nType:\tA1")
 ```
 
 Output:
 
 ```text
+The star is called "Sirius"
 Star:	Sirius
 Type:	A1
 ```
 
-For text over several lines, use triple quotes:
+{: .note }
+An escape character counts as **one** character, even though you type two: `len("\n")` gives `1`.
+
+<br>
+
+#### - Raw strings
+
+A **raw string** keeps your text exactly as you typed it. In this case, Python does not treat `\` as a special character, so `\n` does not start a new line. To create one, put `r` before starting a quote: `r"C:\new\table.txt"`.
+
+One common example is folder paths. Windows uses backslashes `\` in its paths, while macOS and Linux use forward slashes `/`. In Windows, this backslashes feature can cause problems in a Python program, because Python may read them as escape characters. For example, `\n` and `\t` in `C:\new\table.txt` is read as a new line and a tab, then output: 
 
 ```python
-print("""Observing log
-Target: Sirius
-Sky: clear""")
+print("C:\new\table.txt")
 ```
 
 Output:
 
 ```text
-Observing log
-Target: Sirius
-Sky: clear
+C:
+ew	able.txt
 ```
 
-{: .tip }
-Windows folder paths contain backslashes, so `"C:\new"` is read as containing a new line. Put `r` before the quotes to turn this off: `r"C:\new"`.
+Change this to a raw string by add `r` before the quote: 
 
-## 🌱 Getting input from the user
+
+```python
+print(r"C:\new\table.txt")
+```
+
+Output:
+
+```text
+C:\new\table.txt
+```
+
+<br>
+
+{: .note }
+> **Raw strings** are useful for writing **mathematical symbols in plots**, which you will learn later in the course. The plotting library, `matplotlib`, uses **LaTeX** codes to write symbols. Each code starts with a backslash, so using a raw string ensures that the symbols display correctly. For example: 
+>
+> | You type | Symbol in the plot | Often used for |
+> |:--|:--|:--|
+> | `r"$\nu$"` | ν | Frequency |
+> | `r"$\theta$"` | θ | Angle |
+> | `r"$\lambda$"` | λ | Wavelength |
+>
+> Without the `r`, Python reads the `\n` in `\nu` as a new line and the `\t` in `\theta` as a tab.
+
+<br>
+
+## Getting input from the user
 
 `input()` displays a message, waits for the user to type something and press `Enter`, then gives back what they typed:
 
