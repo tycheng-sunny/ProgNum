@@ -810,7 +810,7 @@ Check the mode before you run the cell. Opening a file with `"w"` deletes its co
 <br>
 
 {: .question }
-> **Practical: Solve a quadratic equation**
+> **Practice: Solve a quadratic equation**
 >
 > The equation $$ax^2 + bx + c = 0$$ has two solutions:
 >
