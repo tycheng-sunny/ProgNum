@@ -584,6 +584,35 @@ Number of images: 5
 {: .tip }
 For science, it is useful to include the unit you want in the message, such as `"Exposure time in seconds: "`, so the user knows what to type.
 
+#### - Conversions with `eval()`
+
+With `int()` and `float()`, you choose the type yourself. `eval()` works differently: it treats the text as **Python code**, runs it and gives you the result. This means that Python chooses the type. 
+
+```python
+value = eval(input("Enter a value: "))
+print(value, type(value))
+```
+
+| The user types | `value` | Type |
+|:--|:--|:--|
+| `5` | `5` | `int` |
+| `2.5` | `2.5` | `float` |
+| `2 + 3j` | `(2+3j)` | `complex` |
+| `10 * 30` | `300` | `int` |
+| `"Vega"` | `Vega` | `str` |
+| `Vega` | Gives a `NameError` | |
+
+{: .note}
+>
+> - `eval()` can work out a calculation, such as `10 * 30`. However, `int("10 * 30")` gives a `ValueError`.
+> - Text needs quotes. Without them, Python looks for a variable called `Vega`.
+
+{: .warning }
+> **Be careful with `eval()`.** It runs **any** Python expression the user types, including one that could delete files or show private information. Never use it with input from people you don't know, or with text from a file or website you don't trust.
+>
+> In this course, use `int()` or `float()` unless a question asks for `eval()`.
+
+
 <br>
 
 {: .question }
