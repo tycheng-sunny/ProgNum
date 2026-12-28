@@ -25,7 +25,7 @@ You now know how to do basic calculations with Python. In this content, you will
 
 ---
 
-## 🌱 Displaying output with `print()`
+## 🌱 Displaying output with `print()` function
 
 `print()` is one of the most commonly used functions in Python, and you have already been using it throughout the previous tutorials. As its name suggests, it displays information, such as text and the values of variables, on the screen. You can print multiple values in a single call by separating them with commas. By default, Python inserts a space between each value.
 
@@ -42,7 +42,10 @@ Output:
 Star: Sirius Distance: 8.6
 ```
 
-You can change how `print()` separates and ends its output:
+<br>
+
+### - `sep` and `end`
+You can change how `print()` separates and ends its output. By default, `sep` is a space (`" "`), so Python puts a space between the values. `end` is a new line (`"\n"`), so the next `print()` starts on a new line.
 
 | Setting | What it controls | Normal value |
 |:--|:--|:--|
@@ -63,27 +66,71 @@ Loading... done
 ```
 
 {: .question }
-> **Practical: `sep` and `end`**
+> **Practice: `sep` and `end`**
 >
-> Predict the output, then run the code to check.
+>
+> Write down exactly what this code prints, including any blank lines. Then run it to check. (`\n` means "start a new line; linebreak".)
 >
 > ```python
-> print("A", "B", sep="")
-> print("A", end="-")
-> print("B")
+> print("Sirius", "Vega", sep=" > ", end=" > ")
+> print("Rigel")
+> print("A", "B", sep="\n", end="!")
+> print("C", "D", sep="", end="\n\n")
+> print("E", end="")
+> print()
+> print("F")
 > ```
 >
 > <details markdown="block">
 > <summary>Show answer</summary>
 >
 > ```text
-> AB
-> A-B
+> Sirius > Vega > Rigel
+> A
+> B!CD
+>
+> E
+> F
 > ```
 >
-> An empty string, `""`, means that nothing is added between the values.
+> - `end="!"` replaces the new line, so `CD` continues on the same line as `B!`.
+> - `end="\n\n"` gives two new lines: one ends the line and the other leaves a blank line.
+> - `print()` only ends the line started by `E`, so there is no blank line before `F`.
+>
 >
 > </details>
+
+<br>
+
+### Saving output to a file
+
+In the `print()` function, you can use the `file` argument to write the output to a text file instead of showing it on the screen. 
+
+```python
+star = "Sirius"
+distance_ly = 8.6
+
+with open("star_log.txt", "w") as log:
+    print("Star:", star, file=log)
+    print("Distance:", distance_ly, "light years", file=log)
+```
+
+Nothing appears below the cell. Instead, Python creates a file called `star_log.txt` in the same folder as your notebook, containing:
+
+```text
+Star: Sirius
+Distance: 8.6 light years
+```
+
+- `open("star_log.txt", "w")` opens the file for writing and creates it if it doesn't exist. See [Opening and reading files](#-opening-and-reading-files) for more details.
+- `as log` gives the opened file a name as a variable, so you can use it in `print()`.
+- `with` closes the file for you when the indented lines finish.
+
+{: .warning }
+`"w"` means "overwrite" which deletes anything already in the file. To add new lines to the end instead, use `"a"` (append). Details 
+
+
+<br>
 
 ## 🌱 Combining text and variables with f-strings
 
@@ -296,6 +343,147 @@ Total time: 5.0 minutes
 ```
 
 Include the unit in your question, so the user knows what to type.
+
+
+## 🌱 Opening and reading files
+
+Programs often get their data from files instead of asking the user to type it. Use `open()` to open a file:
+
+```python
+with open("stars.txt", "r") as file:
+    content = file.read()
+```
+
+| Part | What it does |
+|:--|:--|
+| `open("stars.txt", "r")` | Opens the file. `"r"` means "read" |
+| `as file` | Gives the open file a name, so you can use it |
+| Indented line | Runs while the file is open |
+| `with` | Closes the file for you at the end |
+
+The second value is called the **mode**:
+
+| Mode | Meaning | If the file already exists | If it doesn't exist |
+|:--|:--|:--|:--|
+| `"r"` | Read (the default) | Opens it | Gives an error |
+| `"w"` | Write | **Deletes its contents** | Creates it |
+| `"a"` | Append | Adds to the end | Creates it |
+
+### Create a file
+
+First, create a file to practise with:
+
+```python
+with open("stars.txt", "w") as file:
+    print("Sirius", file=file)
+    print("8.6", file=file)
+```
+
+This creates `stars.txt` in the same folder as your notebook.
+
+### Read the whole file
+
+`read()` gives you everything in the file as **one string**:
+
+```python
+with open("stars.txt", "r") as file:
+    content = file.read()
+
+print(content)
+```
+
+Output:
+
+```text
+Sirius
+8.6
+```
+
+You can still use `content` after the file is closed, because it is stored in a variable.
+
+### Read one line at a time
+
+Each time you use `readline()`, it gives you the next line:
+
+```python
+with open("stars.txt", "r") as file:
+    star = file.readline().strip()
+    distance_ly = float(file.readline())
+
+print(f"{star} is {distance_ly / 3.26:.2f} parsecs away")
+```
+
+Output:
+
+```text
+Sirius is 2.64 parsecs away
+```
+
+- Everything you read from a text file is a **string**, just like `input()`. Use `int()` or `float()` to convert numbers.
+- Each line ends with a hidden new line character, `\n`. `.strip()` removes it, along with any spaces at the start and end.
+
+### Add to a file
+
+Use `"a"` to add text without deleting what is already there:
+
+```python
+with open("stars.txt", "a") as file:
+    print("A1", file=file)
+```
+
+{: .warning }
+Check the mode before you run the cell. Opening a data file with `"w"` deletes its contents immediately, even if you don't write anything.
+
+### Common errors
+
+| Error | Likely cause | How to fix it |
+|:--|:--|:--|
+| `FileNotFoundError` | The name is wrong, or the file is in another folder | Check the spelling and put the file next to your notebook |
+| `ValueError: I/O operation on closed file` | You used the file after the `with` block | Indent the line so that it is inside the block |
+| `UnsupportedOperation: not writable` | You opened the file with `"r"` and tried to write | Use `"w"` or `"a"` |
+
+{: .question }
+> **Practical: Complete an observation file**
+>
+> 1. Create a file called `observation.txt` containing these three lines:
+>
+>    ```text
+>    Vega
+>    20
+>    30
+>    ```
+>
+>    They are the star's name, the number of images and the exposure time in seconds.
+> 2. Read the three values from the file into variables with clear names.
+> 3. Calculate the total time in minutes.
+> 4. Add this line to the **end** of the file: `Total time: 10.0 minutes`
+> 5. Read the whole file and print it to check.
+>
+> <details markdown="block">
+> <summary>Show answer</summary>
+>
+> ```python
+> with open("observation.txt", "w") as file:
+>     print("Vega", file=file)
+>     print(20, file=file)
+>     print(30, file=file)
+>
+> with open("observation.txt", "r") as file:
+>     star = file.readline().strip()
+>     images = int(file.readline())
+>     exposure_s = float(file.readline())
+>
+> total_min = images * exposure_s / 60
+>
+> with open("observation.txt", "a") as file:
+>     print(f"Total time: {total_min:.1f} minutes", file=file)
+>
+> with open("observation.txt", "r") as file:
+>     print(file.read())
+> ```
+>
+> </details>
+
 
 ## 🔧 Common errors
 
