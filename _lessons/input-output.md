@@ -275,6 +275,57 @@ Python treats `A` and `a` as different characters. Thus, `name.count("a")` gives
 {: .tip }
 To compare text without worrying about capitals, it could be useful to change text into small letters first: `"Vega".lower() == "vega"` gives `True`.
 
+<br> 
+
+{: .question }
+> **Practice: Clean up a sentence**
+>
+> Start with this string. It has extra spaces at both ends:
+>
+> ```python
+> text = "  Sirius is a bright star  "
+> ```
+>
+> Use **one string method** for each step, and print the result:
+>
+> 1. Remove the spaces from both ends. Store the result in `text` again.
+> 2. Replace `bright` with `very bright`. Store the result in a **new** variable called `new_text`.
+> 3. Count how many times the small letter `s` appears in `text`.
+> 4. Find the index where `bright` starts in `text`.
+> 5. Check whether `text` starts with `Sirius`.
+>
+> **Think about it:** what does `text.find("Vega")` give, and why?
+>
+> <details markdown="block">
+> <summary>Show answer</summary>
+>
+> ```python
+> text = text.strip()
+> print(text)
+>
+> new_text = text.replace("bright", "very bright")
+> print(new_text)
+>
+> print(text.count("s"))
+> print(text.find("bright"))
+> print(text.startswith("Sirius"))
+> ```
+>
+> Output:
+>
+> ```text
+> Sirius is a bright star
+> Sirius is a very bright star
+> 3
+> 12
+> True
+> ```
+>
+> - The `S` in `Sirius` is not counted, because it is a capital letter.
+> - `text.find("Vega")` gives `-1`, because `Vega` is not in the text.
+>
+> </details>
+
 <br>
 
 ## f-strings formatting
@@ -743,133 +794,81 @@ with open("stars.txt", "a") as file:
 {: .warning }
 Check the mode before you run the cell. Opening a file with `"w"` deletes its contents immediately, even if you don't write anything.
 
+
+<br>
+
 ### 🔧 Common errors
 
 | Error | Likely cause | How to fix it |
 |:--|:--|:--|
-| `ValueError: invalid literal for int()` | The text is not a whole number, such as `2.5` or `five` | Type a whole number, or use `float()` |
+| The cell stays at `[*]` | It is waiting for input | Type an answer and press `Enter` |
 | `ValueError: could not convert string to float` | The text is not a number, or has a comma, such as `8,6` | Use a decimal point: `8.6` |
 | `FileNotFoundError` | The filename is wrong, or the file is in another folder | Check the spelling and the folder |
 | `ValueError: I/O operation on closed file` | You used the file after the `with` block | Indent the line so that it is inside the block |
-| The cell stays at `[*]` | It is waiting for input | Type an answer and press `Enter` |
+| `TypeError` in a calculation | The input is still a string | Convert it with `int()` or `float()` |
+
+<br>
 
 {: .question }
-> **Practical: Save and read an observing plan (add it to BrightSpace)**
+> **Practical: Solve a quadratic equation**
 >
-> **Part 1: Ask the user**
+> The equation $$ax^2 + bx + c = 0$$ has two solutions:
 >
-> Ask for a star's name, the number of images and the exposure time in seconds. Save the three values in `plan.txt`, one on each line. The name should start with a capital letter, even if the user types `mira`.
+> $$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$
 >
-> **Part 2: Read the file**
->
-> In a **new cell**, read the three values from `plan.txt`. Calculate the total time in minutes, and print a table. If the user typed `mira`, `20` and `45`, it should look like this:
->
-> ```text
-> Star:             Mira
-> Images:             20
-> Total (min):      15.0
-> ```
->
-> The labels are aligned left in 12 characters, and the values are aligned right in 10 characters.
->
-> **Part 3: Add the result**
->
-> Add `Total: 15.0 min` to the end of the file, without deleting the other lines. Then print the whole file to check.
->
-> <details markdown="block">
-> <summary>Show answer</summary>
->
-> **Part 1**
->
-> ```python
-> star = input("Star name: ").strip().title()
-> images = int(input("Number of images: "))
-> exposure_s = float(input("Exposure time in seconds: "))
->
-> with open("plan.txt", "w") as file:
->     print(star, file=file)
->     print(images, file=file)
->     print(exposure_s, file=file)
-> ```
->
-> **Part 2**
->
-> ```python
-> with open("plan.txt", "r") as file:
->     star = file.readline().strip()
->     images = int(file.readline())
->     exposure_s = float(file.readline())
->
-> total_min = images * exposure_s / 60
->
-> print(f"{'Star:':<12}{star:>10}")
-> print(f"{'Images:':<12}{images:>10}")
-> print(f"{'Total (min):':<12}{total_min:>10.1f}")
-> ```
->
-> **Part 3**
->
-> ```python
-> with open("plan.txt", "a") as file:
->     print(f"Total: {total_min:.1f} min", file=file)
->
-> with open("plan.txt", "r") as file:
->     print(file.read())
-> ```
->
-> </details>
-
-
-
-{: .question }
-> **Practical: Complete an observation file**
->
-> 1. Create a file called `observation.txt` containing these three lines:
+> 1. Create a file called `equation.txt` containing this text:
 >
 >    ```text
->    Vega
->    20
->    30
+>    a = 1
+>    b = -5
+>    c = 6
 >    ```
 >
->    They are the star's name, the number of images and the exposure time in seconds.
-> 2. Read the three values from the file into variables with clear names.
-> 3. Calculate the total time in minutes.
-> 4. Add this line to the **end** of the file: `Total time: 10.0 minutes`
-> 5. Read the whole file and print it to check.
+> 2. In a **new cell**, read the three lines. Get the number from each line and convert it to a float.
+> 3. Calculate both solutions.
+> 4. Add the solutions to the **end** of the file, then read and print the whole file:
+>
+>    ```text
+>    a = 1
+>    b = -5
+>    c = 6
+>    Solutions: 3.00 and 2.00
+>    ```
+>
+> 5. Check your answer: put one solution back into $$ax^2 + bx + c$$. What should you get?
+> 6. Change the values in the file to `a = 2`, `b = 3` and `c = -2`. Your second cell should work without any changes.
+>
 >
 > <details markdown="block">
 > <summary>Show answer</summary>
 >
 > ```python
-> with open("observation.txt", "w") as file:
->     print("Vega", file=file)
->     print(20, file=file)
->     print(30, file=file)
->
-> with open("observation.txt", "r") as file:
->     star = file.readline().strip()
->     images = int(file.readline())
->     exposure_s = float(file.readline())
->
-> total_min = images * exposure_s / 60
->
-> with open("observation.txt", "a") as file:
->     print(f"Total time: {total_min:.1f} minutes", file=file)
->
-> with open("observation.txt", "r") as file:
->     print(file.read())
+> with open("equation.txt", "w") as file:
+>     print("a = 1", file=file)
+>     print("b = -5", file=file)
+>     print("c = 6", file=file)
 > ```
 >
+> ```python
+> with open("equation.txt", "r") as file:
+>     a = float(file.readline().replace("a = ", ""))
+>     b = float(file.readline().replace("b = ", ""))
+>     c = float(file.readline().replace("c = ", ""))
+>
+> root = (b ** 2 - 4 * a * c) ** 0.5
+> x_1 = (-b + root) / (2 * a)
+> x_2 = (-b - root) / (2 * a)
+>
+> with open("equation.txt", "a") as file:
+>     print(f"Solutions: {x_1:.2f} and {x_2:.2f}", file=file)
+>
+> with open("equation.txt", "r") as file:
+>     print(file.read())
+>
+> print(a * x_1 ** 2 + b * x_1 + c)
+> ```
+>
+> - The check should give `0.0`. The second equation has the solutions `0.50` and `-2.00`.
+> - You can also use slicing: `float(file.readline()[4:])` rather than `.replace()` to skip the first four characters, `a = `.
+>
 > </details>
-
-
-## 🔧 Common errors
-
-| Problem | Likely cause | How to fix it |
-|:--|:--|:--|
-| `ValueError: invalid literal for int()` | The user typed text or a decimal number | Type a whole number, or use `float()` |
-| `ValueError: could not convert string to float` | The text isn't a number, or has a comma, such as `8,6` | Use a decimal point: `8.6` |
-| `TypeError` in a calculation | The input is still a string | Convert it with `int()` or `float()` |
-| `{star}` appears in the output | The `f` is missing | Write `f"..."` |
-| The cell stays at `[*]` | It is waiting for input | Type an answer and press `Enter`, or interrupt the kernel |
