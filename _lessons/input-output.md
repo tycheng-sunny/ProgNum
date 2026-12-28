@@ -517,9 +517,23 @@ C:\new\table.txt
 
 <br>
 
-## Getting input from the user
+## Getting input
 
-`input()` displays a message, waits for the user to type something and press `Enter`, then gives back what they typed:
+So far, you have learned how to display information. A program can also start with an input information, and there are two common ways to do this:
+
+- **Ask the user** to type it, using the `input()` function
+- **Read it from a file**, by opening the file and reading its contents
+
+The good practice is to use `input()` for a few short values and use a file when you have a lot of data or want to use the same data again.
+
+{: .note }
+Both methods give you **strings**, even when the information looks like a number. You need to convert it before you can use it in a calculation.
+
+<br>
+
+### 🍁 Asking the user with `input()` function
+
+`input()` function displays a message, waits for the user to type something and press `Enter`, then gives back what they typed. In Jupyter, a box appears for your answer. The cell shows `[*]` (means "executing"), and other cells will not run until you press `Enter`. Try the following example: 
 
 ```python
 name = input("Star name: ")
@@ -533,12 +547,13 @@ Star name: Vega
 You chose Vega
 ```
 
-{: .note }
-In Jupyter, a box appears for your answer. The cell shows `[*]` and other cells will not run until you press `Enter`.
+Python documentation at: [https://docs.python.org/3/library/functions.html#input](https://docs.python.org/3/library/functions.html#input)
 
-### Input is always a string
+<br>
 
-This is the most important thing to remember about `input()`. Even if the user types a number, Python stores it as text:
+#### - Converting input to a number
+
+The `input()` function gives you **strings**. If you intend to have an input of a **number**, convert the value first. Use `int()` for whole numbers and `float()` for decimal numbers
 
 ```python
 images = input("Number of images: ")
@@ -554,12 +569,6 @@ Number of images: 5
 55
 ```
 
-Multiplying a string by 2 repeats it, so the result is `55`, not `10`.
-
-### Converting input to a number
-
-Use `int()` for whole numbers and `float()` for decimal numbers:
-
 ```python
 images = int(input("Number of images: "))
 print(images * 2)
@@ -572,55 +581,61 @@ Number of images: 5
 10
 ```
 
-Python works from the inside out: `input()` gets the text, then `int()` converts it.
-
 {: .tip }
-If the user might type a decimal number, use `float()`. It accepts both `5` and `2.5`, but `int()` gives an error for `2.5`.
+For science, it is useful to include the unit you want in the message, such as `"Exposure time in seconds: "`, so the user knows what to type.
 
-## 🔧 Putting it together
+<br>
 
-This program uses all three steps:
+{: .question }
+>
+> **Practice: Make a table of the input information**
+>
+> Ask the user for the names of two stars and their distances in light years. Convert the distances into parsecs (1 parsec = 3.26 light years).
+>
+> Use f-strings to print the information as a table. For example, if the user types `vega`, `25`, `sirius` and `8.6`, your program should print:
+>
+> ```text
+> Star name        Distance (pc)
+> ------------------------------
+> Vega                      7.67
+> Sirius                    2.64
+> ```
+> 
+> <details markdown="block">
+> <summary>Show answer</summary>
+>
+> ```python
+> # Input
+> star_1 = input("First star: ").strip().title()
+> distance_1_ly = float(input("Distance in light years: "))
+> star_2 = input("Second star: ").strip().title()
+> distance_2_ly = float(input("Distance in light years: "))
+>
+> # Convert to parsecs
+> distance_1_pc = distance_1_ly / 3.26
+> distance_2_pc = distance_2_ly / 3.26
+>
+> # Output
+> print(f"{'Star name':<15}{'Distance (pc)':>15}")
+> print("-" * 30)
+> print(f"{star_1:<15}{distance_1_pc:>15.2f}")
+> print(f"{star_2:<15}{distance_2_pc:>15.2f}")
+> ```
+>
+> </details>
 
-```python
-# Input
-images = int(input("Number of images: "))
-exposure_s = float(input("Exposure time in seconds: "))
 
-# Process
-total_min = images * exposure_s / 60
+<br>
 
-# Output
-print(f"Total time: {total_min:.1f} minutes")
-```
+### 🍁 Opening and reading files
 
-If the user types `10` and `30`:
+In astronomy, the input often comes from a large file rather than text typed by the user. In this case, the `open()` function is useful. It works well for simple text files, but it is not the best choice for every type of file. Later in the course, you will learn about other file types and the tools for reading them. For example, astronomical images are often stored as **FITS** files, which you can read with `astropy`. Large tables of numbers are easier to read with `numpy`, `astropy`, and `pandas`.
 
-```text
-Number of images: 10
-Exposure time in seconds: 30
-Total time: 5.0 minutes
-```
+<br>
 
-Include the unit in your question, so the user knows what to type.
+#### - Opening a file 
 
-
-## 🌱 Opening and reading files
-
-Programs often get their data from files instead of asking the user to type it. Use `open()` to open a file:
-
-```python
-with open("stars.txt", "r") as file:
-    content = file.read()
-```
-
-| Part | What it does |
-|:--|:--|
-| `open("stars.txt", "r")` | Opens the file. `"r"` means "read" |
-| `as file` | Gives the open file a name, so you can use it |
-| Indented line | Runs while the file is open |
-| `with` | Closes the file for you at the end |
-
-The second value is called the **mode**:
+To open a file, give `open()` the filename and a **mode**, which says what you want to do:
 
 | Mode | Meaning | If the file already exists | If it doesn't exist |
 |:--|:--|:--|:--|
@@ -628,21 +643,36 @@ The second value is called the **mode**:
 | `"w"` | Write | **Deletes its contents** | Creates it |
 | `"a"` | Append | Adds to the end | Creates it |
 
-### Create a file
-
 First, create a file to practise with:
 
 ```python
 with open("stars.txt", "w") as file:
     print("Sirius", file=file)
-    print("8.6", file=file)
+    print("Vega", file=file)
+    print("Rigel", file=file)
+    print("Diya", file=file)
 ```
+
+- `as file` gives the open file a name (name is `file` in this case), so you can use it.
+- `with` closes the file for you at the end.
 
 This creates `stars.txt` in the same folder as your notebook.
 
-### Read the whole file
+<br>
 
-`read()` gives you everything in the file as **one string**:
+#### - Reading a file
+After opening a text file, there are several ways to read it. Which one you use depends on how much of the file you need:
+
+| Method | What it gives you | Best for |
+|:--|:--|:--|
+| `file.read()` | The whole file as one string | Small files |
+| `file.readline()` | The next line, as a string | A few lines in a known order |
+| `file.readlines()` | All the lines, as a list of strings | Small files, when you need each line |
+| `for line in file:` | One line at a time | Large files |
+
+Try the following example to practise the first two in this lesson. 
+
+(1) Read everything: `read()`
 
 ```python
 with open("stars.txt", "r") as file:
@@ -651,37 +681,26 @@ with open("stars.txt", "r") as file:
 print(content)
 ```
 
-Output:
+<br>
 
-```text
-Sirius
-8.6
-```
+(2) Read one line: `readline()`
 
-You can still use `content` after the file is closed, because it is stored in a variable.
-
-### Read one line at a time
-
-Each time you use `readline()`, it gives you the next line:
+Note that Python remembers its place, so each time you use `readline()`, you get the **next** line. 
 
 ```python
 with open("stars.txt", "r") as file:
-    star = file.readline().strip()
-    distance_ly = float(file.readline())
+    first = file.readline().strip()
+    second = file.readline().strip()
+    rest = file.read()
 
-print(f"{star} is {distance_ly / 3.26:.2f} parsecs away")
+print(first)
+print(second)
+print(rest)
 ```
 
-Output:
+<br>
 
-```text
-Sirius is 2.64 parsecs away
-```
-
-- Everything you read from a text file is a **string**, just like `input()`. Use `int()` or `float()` to convert numbers.
-- Each line ends with a hidden new line character, `\n`. `.strip()` removes it, along with any spaces at the start and end.
-
-### Add to a file
+#### - Adding to a file
 
 Use `"a"` to add text without deleting what is already there:
 
@@ -691,15 +710,85 @@ with open("stars.txt", "a") as file:
 ```
 
 {: .warning }
-Check the mode before you run the cell. Opening a data file with `"w"` deletes its contents immediately, even if you don't write anything.
+Check the mode before you run the cell. Opening a file with `"w"` deletes its contents immediately, even if you don't write anything.
 
-### Common errors
+### 🔧 Common errors
 
 | Error | Likely cause | How to fix it |
 |:--|:--|:--|
-| `FileNotFoundError` | The name is wrong, or the file is in another folder | Check the spelling and put the file next to your notebook |
+| `ValueError: invalid literal for int()` | The text is not a whole number, such as `2.5` or `five` | Type a whole number, or use `float()` |
+| `ValueError: could not convert string to float` | The text is not a number, or has a comma, such as `8,6` | Use a decimal point: `8.6` |
+| `FileNotFoundError` | The filename is wrong, or the file is in another folder | Check the spelling and the folder |
 | `ValueError: I/O operation on closed file` | You used the file after the `with` block | Indent the line so that it is inside the block |
-| `UnsupportedOperation: not writable` | You opened the file with `"r"` and tried to write | Use `"w"` or `"a"` |
+| The cell stays at `[*]` | It is waiting for input | Type an answer and press `Enter` |
+
+{: .question }
+> **Practical: Save and read an observing plan (add it to BrightSpace)**
+>
+> **Part 1: Ask the user**
+>
+> Ask for a star's name, the number of images and the exposure time in seconds. Save the three values in `plan.txt`, one on each line. The name should start with a capital letter, even if the user types `mira`.
+>
+> **Part 2: Read the file**
+>
+> In a **new cell**, read the three values from `plan.txt`. Calculate the total time in minutes, and print a table. If the user typed `mira`, `20` and `45`, it should look like this:
+>
+> ```text
+> Star:             Mira
+> Images:             20
+> Total (min):      15.0
+> ```
+>
+> The labels are aligned left in 12 characters, and the values are aligned right in 10 characters.
+>
+> **Part 3: Add the result**
+>
+> Add `Total: 15.0 min` to the end of the file, without deleting the other lines. Then print the whole file to check.
+>
+> <details markdown="block">
+> <summary>Show answer</summary>
+>
+> **Part 1**
+>
+> ```python
+> star = input("Star name: ").strip().title()
+> images = int(input("Number of images: "))
+> exposure_s = float(input("Exposure time in seconds: "))
+>
+> with open("plan.txt", "w") as file:
+>     print(star, file=file)
+>     print(images, file=file)
+>     print(exposure_s, file=file)
+> ```
+>
+> **Part 2**
+>
+> ```python
+> with open("plan.txt", "r") as file:
+>     star = file.readline().strip()
+>     images = int(file.readline())
+>     exposure_s = float(file.readline())
+>
+> total_min = images * exposure_s / 60
+>
+> print(f"{'Star:':<12}{star:>10}")
+> print(f"{'Images:':<12}{images:>10}")
+> print(f"{'Total (min):':<12}{total_min:>10.1f}")
+> ```
+>
+> **Part 3**
+>
+> ```python
+> with open("plan.txt", "a") as file:
+>     print(f"Total: {total_min:.1f} min", file=file)
+>
+> with open("plan.txt", "r") as file:
+>     print(file.read())
+> ```
+>
+> </details>
+
+
 
 {: .question }
 > **Practical: Complete an observation file**
@@ -753,72 +842,3 @@ Check the mode before you run the cell. Opening a data file with `"w"` deletes i
 | `TypeError` in a calculation | The input is still a string | Convert it with `int()` or `float()` |
 | `{star}` appears in the output | The `f` is missing | Write `f"..."` |
 | The cell stays at `[*]` | It is waiting for input | Type an answer and press `Enter`, or interrupt the kernel |
-
-## ✏️ Try it yourself
-
-### 1. Predict the output
-
-```python
-x = "3"
-y = "4"
-print(x + y)
-print(int(x) + int(y))
-```
-
-<details markdown="block">
-<summary>Show answer</summary>
-
-```text
-34
-7
-```
-
-`x` and `y` are strings, so `+` joins them. After converting them to integers, `+` adds them.
-
-</details>
-
-### 2. Distance converter
-
-Ask the user for a star's name and its distance in light years. Print the distance in parsecs, with two decimal places. (1 parsec = 3.26 light years)
-
-<details markdown="block">
-<summary>Show answer</summary>
-
-```python
-star = input("Star name: ")
-distance_ly = float(input("Distance in light years: "))
-
-distance_pc = distance_ly / 3.26
-print(f"{star} is {distance_pc:.2f} parsecs away")
-```
-
-For `Vega` and `25`, the last line is:
-
-```text
-Vega is 7.67 parsecs away
-```
-
-</details>
-
-### 3. Make a table
-
-Print this table using f-strings. The distances are 1.524 au for Mars and 5.203 au for Jupiter.
-
-```text
-Planet      Distance (au)
-Mars                 1.52
-Jupiter              5.20
-```
-
-Hint: the columns are 10 and 15 characters wide.
-
-<details markdown="block">
-<summary>Show answer</summary>
-
-```python
-print(f"{'Planet':<10}{'Distance (au)':>15}")
-print(f"{'Mars':<10}{1.524:>15.2f}")
-print(f"{'Jupiter':<10}{5.203:>15.2f}")
-```
-
-</details>
